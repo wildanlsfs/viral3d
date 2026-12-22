@@ -1,0 +1,375 @@
+{
+ "title": "Kota Ini Hujan Sofa Tiap Ada yang Bilang Santai Aja",
+ "format": "spam_town",
+ "niche": "komedi",
+ "language": "id",
+ "hook_text": "Jangan bilang 'santai aja'",
+ "music": "quirky",
+ "seed": 7,
+ "description": "Kalimat apa yang paling sering kamu ucapkan? Bayangkan itu jatuh dari langit.",
+ "hashtags": [
+  "dikotaini",
+  "animasi3d",
+  "ceritalucu"
+ ],
+ "cast": [
+  {
+   "id": "rudi",
+   "shirt": "#2fa36b",
+   "hair": "afro"
+  },
+  {
+   "id": "rt",
+   "shirt": "#ffffff",
+   "hat": "peci",
+   "hair": "short"
+  },
+  {
+   "id": "ibu",
+   "shirt": "#e8486b",
+   "hair": "hijab",
+   "hair_color": "#f6a5c0"
+  },
+  {
+   "id": "kucing",
+   "kind": "cat"
+  }
+ ],
+ "beats": [
+  {
+   "role": "hook",
+   "line": "Di kota ini, bilang *santai aja*, *sofa* jatuh dari langit.",
+   "setting": "street",
+   "camera": {
+    "shot": "wide",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "rudi",
+     "action": "talk",
+     "at": [
+      -0.75,
+      0.8
+     ],
+     "face": "smug",
+     "face_then": "shock",
+     "face_t": "@sofa"
+    }
+   ],
+   "props": [
+    {
+     "kind": "sofa",
+     "at": [
+      0.75,
+      -0.3
+     ],
+     "anim": "drop",
+     "t": "@jatuh",
+     "scale": 0.9
+    }
+   ],
+   "fx": [
+    {
+     "kind": "shake",
+     "t": "@jatuh"
+    }
+   ]
+  },
+  {
+   "role": "example",
+   "line": "Cicilan telat? \"*Santai aja*.\"",
+   "setting": "kampung",
+   "camera": {
+    "shot": "medium",
+    "move": "push",
+    "focus": "rudi",
+    "angle": 15
+   },
+   "actors": [
+    {
+     "id": "rudi",
+     "action": "wave",
+     "face": "happy",
+     "bubble": "Santai aja!",
+     "bubble_t": "@santai"
+    }
+   ]
+  },
+  {
+   "role": "example",
+   "line": "*Buk.* Lima sofa.",
+   "camera": {
+    "shot": "wide",
+    "move": "pull"
+   },
+   "actors": [
+    {
+     "id": "rudi",
+     "action": "panic"
+    }
+   ],
+   "fx": [
+    {
+     "kind": "spam",
+     "prop": "sofa",
+     "count": 5,
+     "t": 0.0,
+     "spread": 2.2,
+     "scale": 1.5
+    },
+    {
+     "kind": "shake",
+     "t": 0.5
+    }
+   ]
+  },
+  {
+   "role": "character",
+   "line": "Pak RT akhirnya bikin *larangan*.",
+   "setting": "plaza",
+   "camera": {
+    "shot": "wide",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "rt",
+     "action": "point",
+     "face": "angry",
+     "at": [
+      -0.7,
+      0.2
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "sign",
+     "at": [
+      0.75,
+      0
+     ],
+     "text": "DILARANG SANTAI",
+     "anim": "drop",
+     "t": "@larangan"
+    }
+   ]
+  },
+  {
+   "role": "escalation",
+   "line": "Satu kota *panik*. Semua orang tegang.",
+   "camera": {
+    "shot": "wide",
+    "move": "pan"
+   },
+   "actors": [
+    {
+     "id": "ibu",
+     "action": "panic",
+     "at": [
+      -1.1,
+      -0.3
+     ]
+    },
+    {
+     "id": "rudi",
+     "action": "run",
+     "at": [
+      2.2,
+      0.6
+     ],
+     "to": [
+      -1.6,
+      0.9
+     ]
+    },
+    {
+     "id": "rt",
+     "action": "celebrate",
+     "at": [
+      1,
+      -1
+     ],
+     "face": "angry"
+    }
+   ]
+  },
+  {
+   "role": "escalation",
+   "line": "Terus Ibu bilang, \"Kenapa pada tegang?\"",
+   "camera": {
+    "shot": "close",
+    "move": "push",
+    "focus": "ibu"
+   },
+   "actors": [
+    {
+     "id": "ibu",
+     "action": "talk",
+     "face": "neutral"
+    }
+   ],
+   "mute_music": true
+  },
+  {
+   "role": "twist",
+   "line": "\"*Santai aja* semuanya.\"",
+   "camera": {
+    "shot": "extreme",
+    "move": "push",
+    "focus": "ibu"
+   },
+   "actors": [
+    {
+     "id": "ibu",
+     "action": "talk",
+     "face": "love"
+    }
+   ],
+   "mute_music": true,
+   "pause": 0.4
+  },
+  {
+   "role": "twist",
+   "line": "",
+   "dur": 1.0,
+   "camera": {
+    "shot": "medium",
+    "move": "crash",
+    "focus": "rt",
+    "t": 0.3
+   },
+   "actors": [
+    {
+     "id": "rt",
+     "action": "shock",
+     "face": "scared"
+    }
+   ],
+   "mute_music": true,
+   "fx": [
+    {
+     "kind": "dark",
+     "t": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat"
+    }
+   ]
+  },
+  {
+   "role": "payoff",
+   "line": "*Dua ratus* sofa.",
+   "dur": 2.6,
+   "camera": {
+    "shot": "aerial",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "rt",
+     "action": "panic"
+    }
+   ],
+   "fx": [
+    {
+     "kind": "spam",
+     "prop": "sofa",
+     "count": 200,
+     "t": 0.0,
+     "spread": 7,
+     "scale": 1.7
+    },
+    {
+     "kind": "shake",
+     "t": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "name": "boom",
+     "t": 0.8
+    }
+   ]
+  },
+  {
+   "role": "payoff",
+   "line": "Yang senang cuma *kucing*.",
+   "camera": {
+    "shot": "medium",
+    "move": "push",
+    "focus": "kucing"
+   },
+   "actors": [
+    {
+     "id": "kucing",
+     "action": "dance",
+     "at": [
+      0,
+      0.4
+     ],
+     "y": 0.9,
+     "face": "love"
+    }
+   ],
+   "props": [
+    {
+     "kind": "sofa",
+     "at": [
+      0,
+      0.4
+     ],
+     "color": "#e8486b"
+    },
+    {
+     "kind": "sofa",
+     "at": [
+      2.3,
+      -1.6
+     ],
+     "facing": 30
+    },
+    {
+     "kind": "sofa",
+     "at": [
+      -2.2,
+      -1.8
+     ],
+     "facing": -20,
+     "color": "#f3b51f"
+    }
+   ]
+  },
+  {
+   "role": "cta",
+   "line": "Jadi jangan pernah bilang *santai aja*.",
+   "setting": "street",
+   "camera": {
+    "shot": "medium",
+    "move": "push",
+    "focus": "rudi"
+   },
+   "actors": [
+    {
+     "id": "rudi",
+     "action": "talk",
+     "face": "scared"
+    }
+   ],
+   "props": [
+    {
+     "kind": "sofa",
+     "at": [
+      0,
+      -1.2
+     ],
+     "anim": "drop",
+     "t": "@aja"
+    }
+   ]
+  }
+ ]
+}

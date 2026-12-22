@@ -1,0 +1,18 @@
+{
+"settings":{"street":"jalan kota mainan, rumah di kiri-kanan","kampung":"gang kampung Indonesia, warung + pohon kelapa","plaza":"alun-alun kota dengan gedung","park":"taman hijau","room":"ruang tamu","bedroom":"kamar tidur","kitchen":"dapur","office":"kantor","school":"kelas","gym":"tempat gym","beach":"pantai","desert":"gurun","farm":"peternakan","underwater":"bawah laut","space":"permukaan bulan / luar angkasa","graveyard":"kuburan","stage":"studio polos berwarna (cocok untuk perbandingan/ranking)"},
+"times":["day","sunset","night"],
+"actor_kinds":["human","cat","dog","cow","chicken","object:<nama prop>"],
+"actions":["idle","talk","walk","run","jump","dance","wave","cry","panic","sit","sleep","point","lift","fall","celebrate","think","shock","type","spin","fly","sneak","push"],
+"faces":["neutral","happy","sad","angry","shock","smug","scared","cry","dead","love","sleepy"],
+"hair":["short","long","bun","spiky","afro","bald","hijab"],
+"hats":["none","cap","crown","helmet","chef","tophat","peci","halo"],
+"parts":["head","arm_l","arm_r","leg_l","leg_r","nose","hair","hat"],
+"anims":["none","drop","grow","shrink","spin","float","shake","rise","fly","throw","orbit"],
+"fx":{"spam":"objek (prop) menghujani lalu menumpuk; count 20-220","fountain":"objek menyembur dari satu titik","confetti":"konfeti","explode":"ledakan + serpihan","rain":"hujan","snow":"salju","smoke":"asap","sparkle":"kilau","shake":"kamera berguncang","flash":"kilat putih","lines":"garis kecepatan","dark":"layar menggelap dramatis"},
+"shots":["wide","medium","close","extreme","low","top","aerial","behind"],
+"moves":["static","push","pull","orbit","crash","pan","rise","follow"],
+"characters":{"face":"tokoh dengan wajah penuh ekspresi (bawaan)","faceless":"tokoh tanpa mata dan hidung; mulut, alis, dan lainnya tetap","none":"tanpa tokoh sama sekali; hanya benda, lokasi, dan narasi"},
+"music":{"quirky":"ceria jenaka","tense":"tegang","epic":"megah","sad":"sedih","chill":"santai","none":"TANPA musik; narasi dan efek suara tetap ada"},
+"sfx":["pop","whoosh","boom","ding","coin","rise","scratch","crunch","splash","boing","alarm","heartbeat","sad","tada"],
+"caption_styles":["pop","karaoke","box"]
+}

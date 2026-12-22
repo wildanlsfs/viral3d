@@ -1,0 +1,403 @@
+{
+ "title": "Kalau Aku Jadi Remote TV",
+ "format": "if_i_were",
+ "niche": "komedi",
+ "language": "id",
+ "hook_text": "Kalau aku jadi remote TV",
+ "music": "quirky",
+ "seed": 34,
+ "voice": "id-ID-GadisNeural",
+ "caption_style": "karaoke",
+ "description": "Kalau kamu bisa jadi satu benda di rumah, kamu mau jadi apa?",
+ "hashtags": [
+  "kalauakujadi",
+  "animasi3d"
+ ],
+ "custom_props": {
+  "remote": [
+   {
+    "shape": "box",
+    "color": "@#2c313c",
+    "size": [
+     0.7,
+     1.7,
+     0.3
+    ],
+    "pos": [
+     0,
+     0.85,
+     0
+    ]
+   },
+   {
+    "shape": "cyl",
+    "color": "#e2413b",
+    "size": [
+     0.09,
+     0.08
+    ],
+    "pos": [
+     -0.2,
+     1.52,
+     0.15
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "cyl",
+    "color": "#58c4ff",
+    "size": [
+     0.08,
+     0.08
+    ],
+    "pos": [
+     -0.18,
+     0.3,
+     0.15
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "cyl",
+    "color": "#ffd23f",
+    "size": [
+     0.08,
+     0.08
+    ],
+    "pos": [
+     0.02,
+     0.3,
+     0.15
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "cyl",
+    "color": "#3fd36a",
+    "size": [
+     0.08,
+     0.08
+    ],
+    "pos": [
+     0.2,
+     0.3,
+     0.15
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "cast": [
+  {
+   "id": "aku",
+   "shirt": "#ff7f3f",
+   "hair": "long"
+  },
+  {
+   "id": "remote",
+   "kind": "object:remote"
+  },
+  {
+   "id": "bapak",
+   "shirt": "#7fa7d8",
+   "hair": "bald",
+   "skin": "#c98a5e"
+  }
+ ],
+ "beats": [
+  {
+   "role": "hook",
+   "line": "Kalau aku jadi *remote TV*, aku bakal *kabur*.",
+   "setting": "room",
+   "camera": {
+    "shot": "medium",
+    "move": "push",
+    "focus": "remote"
+   },
+   "actors": [
+    {
+     "id": "remote",
+     "action": "celebrate",
+     "enter": "pop",
+     "face": "smug"
+    }
+   ],
+   "fx": [
+    {
+     "kind": "flash"
+    },
+    {
+     "kind": "sparkle",
+     "at": [
+      0,
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "role": "example",
+   "line": "Bapak duduk? Aku *pindah* ke bawah sofa.",
+   "camera": {
+    "shot": "wide",
+    "move": "pan"
+   },
+   "actors": [
+    {
+     "id": "bapak",
+     "action": "sit",
+     "at": [
+      1.4,
+      -2.2
+     ],
+     "face": "happy"
+    },
+    {
+     "id": "remote",
+     "action": "sneak",
+     "at": [
+      1.6,
+      0.6
+     ],
+     "to": [
+      -1.2,
+      0.4
+     ],
+     "face": "smug",
+     "scale": 0.7
+    }
+   ]
+  },
+  {
+   "role": "example",
+   "line": "Dia cari di *kulkas*.",
+   "setting": "stage",
+   "camera": {
+    "shot": "wide",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "bapak",
+     "action": "think",
+     "at": [
+      -0.8,
+      0
+     ],
+     "facing": 30
+    }
+   ],
+   "props": [
+    {
+     "kind": "fridge",
+     "at": [
+      0.8,
+      -0.2
+     ]
+    },
+    {
+     "kind": "banana",
+     "at": [
+      0.1,
+      0.7
+     ],
+     "anim": "throw",
+     "t": "@cari",
+     "scale": 0.6
+    }
+   ]
+  },
+  {
+   "role": "escalation",
+   "line": "Dia cari di *toilet*.",
+   "setting": "stage",
+   "camera": {
+    "shot": "wide",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "bapak",
+     "action": "panic",
+     "at": [
+      -0.8,
+      0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "toilet",
+     "at": [
+      0.9,
+      0
+     ],
+     "scale": 1.2
+    }
+   ]
+  },
+  {
+   "role": "escalation",
+   "line": "Padahal aku di *tangannya* dari tadi.",
+   "setting": "room",
+   "camera": {
+    "shot": "medium",
+    "move": "crash",
+    "focus": "bapak",
+    "t": "@tangannya"
+   },
+   "actors": [
+    {
+     "id": "bapak",
+     "action": "idle",
+     "face": "angry",
+     "hold": "remote"
+    }
+   ],
+   "mute_music": true,
+   "fx": [
+    {
+     "kind": "lines",
+     "t": "@tangannya"
+    }
+   ]
+  },
+  {
+   "role": "twist",
+   "line": "Tapi suatu hari, dia beli TV *pakai suara*.",
+   "time": "night",
+   "camera": {
+    "shot": "wide",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "bapak",
+     "action": "talk",
+     "at": [
+      -1.1,
+      0
+     ],
+     "facing": 40
+    },
+    {
+     "id": "remote",
+     "action": "shock",
+     "at": [
+      1.2,
+      0.4
+     ],
+     "scale": 0.8
+    }
+   ],
+   "props": [
+    {
+     "kind": "tv",
+     "at": [
+      0.2,
+      -1.6
+     ],
+     "anim": "grow",
+     "t": "@tv"
+    }
+   ]
+  },
+  {
+   "role": "twist",
+   "line": "",
+   "dur": 1.2,
+   "camera": {
+    "shot": "extreme",
+    "move": "push",
+    "focus": "remote"
+   },
+   "actors": [
+    {
+     "id": "remote",
+     "action": "idle",
+     "face": "cry"
+    }
+   ],
+   "mute_music": true,
+   "sfx": [
+    {
+     "name": "sad"
+    }
+   ]
+  },
+  {
+   "role": "payoff",
+   "line": "Sekarang aku *berharap* dicari.",
+   "camera": {
+    "shot": "wide",
+    "move": "pull"
+   },
+   "actors": [
+    {
+     "id": "remote",
+     "action": "cry",
+     "face": "cry",
+     "at": [
+      -0.8,
+      0.8
+     ],
+     "scale": 0.8
+    },
+    {
+     "id": "bapak",
+     "action": "dance",
+     "at": [
+      0.8,
+      -1
+     ]
+    }
+   ]
+  },
+  {
+   "role": "cta",
+   "line": "Kalau kamu jadi benda, jadi *apa*?",
+   "setting": "stage",
+   "time": "day",
+   "camera": {
+    "shot": "medium",
+    "move": "push",
+    "focus": "remote"
+   },
+   "actors": [
+    {
+     "id": "remote",
+     "action": "talk",
+     "face": "happy"
+    }
+   ],
+   "fx": [
+    {
+     "kind": "confetti",
+     "at": [
+      0,
+      1,
+      -0.5
+     ],
+     "t": "@apa"
+    }
+   ]
+  }
+ ]
+}

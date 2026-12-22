@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>viral3d render</title>
+<script type="importmap">{"imports":{"three":"/v/three.js"}}</script>
+<script type="module">
+// Worker render: ambil potongan frame dari Rust, gambar, kirim JPEG kembali.
+const q = new URLSearchParams(location.search), job = q.get('job'), base = `/job/${job}`;
+const fail = m => fetch(`${base}/fail`, { method: 'POST', body: String(m).slice(0, 2000) }).catch(() => {});
+addEventListener('error', e => fail(e.message + ' @' + e.lineno)); addEventListener('unhandledrejection', e => fail(e.reason?.stack || e.reason));
+try {
+  const { boot } = await import('/v/engine.js');
+  const tl = await (await fetch(`${base}/timeline`)).json();
+  const E = await boot(tl.width, tl.height); E.load(tl);
+  const gl = E.renderer.getContext(); E.gl.addEventListener('webglcontextlost', () => fail('WebGL context hilang'));
+  const jpg = () => new Promise(r => E.canvas.toBlob(r, 'image/jpeg', 0.94));
+  let pending = [];
+  for (;;) {
+    const { frames } = await (await fetch(`${base}/next`)).json();
+    if (!frames.length) break;
+    for (const [n, t] of frames) {
+      E.draw(t);
+      if (gl.getError() !== 0) throw new Error('GL error di frame ' + n);
+      const blob = await jpg();
+      pending.push(fetch(`${base}/frame/${n}`, { method: 'POST', body: blob }));
+      if (pending.length > 3) await pending.shift();
+    }
+  }
+  await Promise.all(pending);
+} catch (e) { fail(e.stack || e); }
+</script>
