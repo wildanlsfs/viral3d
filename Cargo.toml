@@ -2,6 +2,7 @@
 name = "viral3d"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
 description = "Pembuat video pendek three.js dengan server MCP"
 
 [dependencies]

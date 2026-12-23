@@ -121,7 +121,11 @@ Jalankan `make install` setelah mengubahnya. Tanpa mengubah kode pun, agen bisa 
 - Teks narasi dikirim ke layanan suara Microsoft Edge. Gambar, musik, dan video diproses di komputermu.
 - Data tren di katalog terakhir dicek 22 Desember 2026.
 
-## Komponen pihak ketiga
+## Lisensi
+
+Kode Viral3D berlisensi [MIT](LICENSE): bebas dipakai, diubah, dan dibagikan.
+
+Komponen pihak ketiga memakai lisensinya sendiri:
 
 - [three.js](https://threejs.org): lisensi MIT ([teks](web/vendor/THREE-LICENSE))
 - [Montserrat](https://github.com/JulietaUla/Montserrat): SIL Open Font License 1.1 ([teks](web/vendor/MONTSERRAT-OFL.txt))
