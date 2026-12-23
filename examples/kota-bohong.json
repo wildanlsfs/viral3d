@@ -4,7 +4,6 @@
  "niche": "komedi",
  "language": "id",
  "hook_text": "Bohong = badan copot",
- "music": "quirky",
  "caption_style": "pop",
  "seed": 21,
  "description": "Kalau kamu tinggal di sini, bagian apa yang copot duluan?",
@@ -102,9 +101,9 @@
   },
   {
    "role": "example",
-   "line": "*Hidung* hilang.",
+   "line": "*Rambut* hilang.",
    "camera": {
-    "shot": "extreme",
+    "shot": "close",
     "move": "static",
     "focus": "andi"
    },
@@ -120,8 +119,8 @@
       "arm_l"
      ],
      "lose": {
-      "part": "nose",
-      "t": "@hidung"
+      "part": "hair",
+      "t": "@rambut"
      }
     }
    ]
@@ -220,7 +219,7 @@
    ],
    "sfx": [
     {
-     "name": "sad",
+     "name": "whoosh",
      "t": "@peci"
     }
    ]
@@ -334,8 +333,7 @@
      "action": "talk",
      "face": "love"
     }
-   ],
-   "mute_music": true
+   ]
   },
   {
    "role": "escalation",
@@ -353,7 +351,6 @@
      "face": "scared"
     }
    ],
-   "mute_music": true,
    "sfx": [
     {
      "name": "heartbeat"
@@ -379,8 +376,7 @@
       "t": "@nek"
      }
     }
-   ],
-   "mute_music": true
+   ]
   },
   {
    "role": "escalation",
@@ -420,7 +416,6 @@
      "face": "smug"
     }
    ],
-   "mute_music": true,
    "pause": 0.3
   },
   {
@@ -442,8 +437,7 @@
       "t": 0.25
      }
     }
-   ],
-   "mute_music": true
+   ]
   },
   {
    "role": "payoff",
@@ -508,7 +502,7 @@
      "face_then": "smug",
      "face_t": "@bohong",
      "missing": [
-      "nose"
+      "hair"
      ]
     }
    ]

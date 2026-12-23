@@ -41,9 +41,9 @@ pub struct Story {
     /// Deskripsi unggahan; akhiri dengan pertanyaan yang memancing komentar.
     pub description: String,
     pub hashtags: Vec<String>,
-    /// face (bawaan) | faceless (tokoh tanpa mata & hidung; mulut, alis, dan lainnya tetap) | none (tanpa tokoh, hanya benda + narasi; actors harus kosong)
+    /// faceless (bawaan; tokoh tanpa mata & hidung; mulut, alis, dan lainnya tetap) | face (hanya bila pengguna memintanya) | none (tanpa tokoh, hanya benda + narasi; actors harus kosong)
     pub characters: String,
-    /// quirky | tense | epic | sad | chill | none (tanpa musik; narasi & efek suara tetap ada)
+    /// none (bawaan; tanpa musik, narasi & efek suara tetap ada). Isi hanya bila pengguna memintanya: quirky | tense | epic | sad | chill
     pub music: String,
     /// pop (1-2 kata besar) | karaoke | box | none
     pub caption_style: String,
@@ -306,8 +306,8 @@ impl Story {
     pub fn normalize(&mut self) {
         or(&mut self.format, "custom");
         or(&mut self.language, "id");
-        or(&mut self.characters, "face");
-        or(&mut self.music, "quirky");
+        or(&mut self.characters, "faceless");
+        or(&mut self.music, "none");
         or(&mut self.caption_style, "pop");
         if self.speed <= 0.0 {
             self.speed = 1.25;
@@ -492,4 +492,14 @@ pub fn slug(s: &str) -> String {
 /// Huruf & angka saja, untuk mencocokkan kata.
 pub fn norm(s: &str) -> String {
     s.to_lowercase().chars().filter(|c| c.is_alphanumeric()).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn defaults_are_faceless_and_without_music() {
+        let mut s: super::Story = serde_json::from_str(r#"{"title":"x","beats":[]}"#).unwrap();
+        s.normalize();
+        assert_eq!((s.characters.as_str(), s.music.as_str()), ("faceless", "none"));
+    }
 }

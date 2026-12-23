@@ -4,7 +4,6 @@
  "niche": "komedi",
  "language": "id",
  "hook_text": "Kalau aku jadi remote TV",
- "music": "quirky",
  "seed": 34,
  "voice": "id-ID-GadisNeural",
  "caption_style": "karaoke",
@@ -271,7 +270,6 @@
      "hold": "remote"
     }
    ],
-   "mute_music": true,
    "fx": [
     {
      "kind": "lines",
@@ -335,10 +333,9 @@
      "face": "cry"
     }
    ],
-   "mute_music": true,
    "sfx": [
     {
-     "name": "sad"
+     "name": "whoosh"
     }
    ]
   },

@@ -1,4 +1,4 @@
-//! Musik & efek suara disintesis sendiri: bebas hak cipta, tanpa file sampel.
+//! Efek suara (dan musik, hanya bila diminta) disintesis sendiri, tanpa file sampel.
 use crate::timeline::Timeline;
 use crate::tts::{SR, Speech};
 use serde_json::Value;
@@ -168,7 +168,7 @@ fn music(b: &mut Bus, mood: &str, dur: f64, seed: u32) {
 pub fn mix(tl: &Timeline, speech: &[Speech], seed: u32) -> Vec<u8> {
     let n = (tl.duration * SR as f64) as usize;
     let (mut mus, mut fx) = (Bus(vec![[0.0; 2]; n]), Bus(vec![[0.0; 2]; n]));
-    let mood = tl.json["story"]["music"].as_str().unwrap_or("quirky");
+    let mood = tl.json["story"]["music"].as_str().unwrap_or("none");
     if mood != "none" {
         music(&mut mus, mood, tl.duration, seed);
     }
@@ -178,7 +178,15 @@ pub fn mix(tl: &Timeline, speech: &[Speech], seed: u32) -> Vec<u8> {
     for (i, b) in beats.iter().enumerate() {
         let (at, sd) = (tl.starts[i].0, seed.wrapping_add(i as u32 * 97));
         let place = format!("{}{}", b["setting"], b["time"]);
-        let mut hit = |name: &str, t: f64, v: f32| sfx(&mut fx, name, at + t, v, sd ^ (t * 1000.0) as u32);
+        let mut hit = |name: &str, t: f64, v: f32| {
+            // Tanpa musik berarti tanpa melodi sama sekali: dua efek bernada diganti bunyi biasa.
+            let name = match name {
+                "sad" if mood == "none" => "whoosh",
+                "tada" if mood == "none" => "pop",
+                x => x,
+            };
+            sfx(&mut fx, name, at + t, v, sd ^ (t * 1000.0) as u32)
+        };
         if i > 0 && (place != prev || b["camera"]["move"] == "crash") {
             hit("whoosh", if b["camera"]["move"] == "crash" && place == prev { b["camera"]["t"].as_f64().unwrap_or(tl.starts[i].1 * 0.35) } else { 0.0 }, 0.5);
         }

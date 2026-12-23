@@ -2,14 +2,14 @@
 
 Buat video pendek 3D vertikal (TikTok, Reels, Shorts) cukup dengan mengobrol bersama agen AI.
 
-Agen merekomendasikan konsep, kamu memilih, lalu agen menulis naskah, memeriksa gambarnya, dan merender MP4 1080x1920 lengkap dengan narasi, caption per kata, musik, dan efek suara.
+Agen merekomendasikan konsep, kamu memilih, lalu agen menulis naskah, memeriksa gambarnya, dan merender MP4 1080x1920 lengkap dengan narasi, caption per kata, dan efek suara.
 
-![Contoh hasil: hujan sofa, kota bohong, jadi remote TV, dan versi faceless](docs/preview.jpg)
+![Contoh hasil: hujan sofa, kota bohong, dan jadi remote TV](docs/preview.jpg)
 
 - **Dikendalikan lewat MCP**, jadi bisa disambungkan ke agen AI yang mendukung MCP. Bisa juga dipakai langsung dari terminal.
 - **Konsep bisa dipilih atau direkomendasikan**: 9 format (misalnya "Di Kota Ini", "Kalau Aku Jadi...", "Bagaimana Kalau") dan 15 niche.
-- **Gambar dari kode three.js**, bukan generator video AI. Musik dan efek suara disintesis sendiri.
-- **Opsi faceless dan tanpa musik.**
+- **Gambar dari kode three.js**, bukan generator video AI.
+- **Faceless dan tanpa musik** secara bawaan. Suaranya hanya narasi dan efek suara.
 
 ## Mulai cepat
 
@@ -63,7 +63,7 @@ Setelah tersambung, cukup bilang:
 
 > Buatkan video viral niche keuangan, kasih aku 3 pilihan konsep.
 
-> Buat versi faceless tanpa musik.
+> Ganti lokasinya jadi pasar, lalu buat versi 30 detik.
 
 ## Alat MCP
 
@@ -86,19 +86,14 @@ Setelah tersambung, cukup bilang:
 ./bin/viral3d check cerita.json                     # validasi dan skor
 ./bin/viral3d preview cerita.json hasil.jpg         # gambar tiap adegan
 ./bin/viral3d render cerita.json --draft            # render cepat
-./bin/viral3d render cerita.json --faceless --no-music
+./bin/viral3d render cerita.json                    # render final
 ```
 
 Lihat folder [`examples/`](examples) untuk contoh naskah lengkap.
 
-## Faceless dan tanpa musik
+## Tokoh faceless
 
-| Field naskah | Pilihan |
-|---|---|
-| `characters` | `face` (bawaan), `faceless` (tanpa mata dan hidung; mulut dan alis tetap), `none` (tanpa tokoh, hanya benda dan narasi) |
-| `music` | `quirky`, `tense`, `epic`, `sad`, `chill`, `none` (tanpa musik; narasi dan efek suara tetap ada) |
-
-Flag `--faceless` dan `--no-music` menyimpan hasil sebagai varian, jadi video asli tidak tertimpa. Mode `none` untuk tokoh membutuhkan naskah yang memang ditulis tanpa tokoh.
+Tokoh dibuat tanpa mata dan hidung; ekspresinya terlihat lewat mulut, alis, dan gerak tubuh. Untuk video tanpa tokoh sama sekali (hanya benda dan narasi), isi `"characters": "none"` di naskah, atau minta langsung ke agen.
 
 ## Menambah konsep sendiri
 
@@ -118,7 +113,7 @@ Jalankan `make install` setelah mengubahnya. Tanpa mengubah kode pun, agen bisa 
 ## Yang perlu diketahui
 
 - Skor menilai kelengkapan resep (hook, tempo, struktur), **bukan** ramalan jumlah penonton.
-- Teks narasi dikirim ke layanan suara Microsoft Edge. Gambar, musik, dan video diproses di komputermu.
+- Teks narasi dikirim ke layanan suara Microsoft Edge. Gambar, efek suara, dan video diproses di komputermu.
 - Data tren di katalog terakhir dicek 22 Desember 2026.
 
 ## Lisensi

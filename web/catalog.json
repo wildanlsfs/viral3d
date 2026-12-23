@@ -11,8 +11,8 @@
 "fx":{"spam":"objek (prop) menghujani lalu menumpuk; count 20-220","fountain":"objek menyembur dari satu titik","confetti":"konfeti","explode":"ledakan + serpihan","rain":"hujan","snow":"salju","smoke":"asap","sparkle":"kilau","shake":"kamera berguncang","flash":"kilat putih","lines":"garis kecepatan","dark":"layar menggelap dramatis"},
 "shots":["wide","medium","close","extreme","low","top","aerial","behind"],
 "moves":["static","push","pull","orbit","crash","pan","rise","follow"],
-"characters":{"face":"tokoh dengan wajah penuh ekspresi (bawaan)","faceless":"tokoh tanpa mata dan hidung; mulut, alis, dan lainnya tetap","none":"tanpa tokoh sama sekali; hanya benda, lokasi, dan narasi"},
-"music":{"quirky":"ceria jenaka","tense":"tegang","epic":"megah","sad":"sedih","chill":"santai","none":"TANPA musik; narasi dan efek suara tetap ada"},
+"characters":{"faceless":"bawaan: tokoh tanpa mata dan hidung; mulut, alis, dan lainnya tetap","face":"wajah lengkap; hanya bila pengguna memintanya","none":"tanpa tokoh sama sekali; hanya benda, lokasi, dan narasi"},
+"music":{"none":"bawaan: TANPA musik; narasi dan efek suara tetap ada","quirky":"hanya bila diminta","tense":"hanya bila diminta","epic":"hanya bila diminta","sad":"hanya bila diminta","chill":"hanya bila diminta"},
 "sfx":["pop","whoosh","boom","ding","coin","rise","scratch","crunch","splash","boing","alarm","heartbeat","sad","tada"],
 "caption_styles":["pop","karaoke","box"]
 }

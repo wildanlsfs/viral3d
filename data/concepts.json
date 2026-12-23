@@ -5,7 +5,7 @@
  "hook":{"id":"Di kota ini, [aturan absurd].","en":"In this town, [absurd rule]."},
  "why":"Aturan absurd langsung dipahami, penonton menunggu akibatnya, lalu ingin menyumbang aturan berikutnya.",
  "outline":["hook: sebut aturan absurd + LANGSUNG tunjukkan terjadi (0-3 dtk)","example: 2-3 warga kena aturan, makin parah tiap kali","character: satu orang yang berbeda / kebal","escalation: ia tergoda atau dipaksa, taruhannya naik","twist: aturan berbalik ke orang yang tak terduga","payoff: gambar terakhir tanpa kata, menyambung ke hook"],
- "tips":["Kerusakan harus tetap terlihat (pakai missing) supaya shot terakhir terbayar","Heningkan musik tepat sebelum punchline","Buat dunia, nama, dan aturan sendiri; jangan menyalin skrip larpniverse"]},
+ "tips":["Kerusakan harus tetap terlihat (pakai missing) supaya shot terakhir terbayar","Beri jeda hening tepat sebelum punchline","Buat dunia, nama, dan aturan sendiri; jangan menyalin skrip larpniverse"]},
 {"id":"spam_town","name":"Spam di Kota Ini (benda membanjiri kota)","trend":"varian visual dari In This Town; belum terbukti sebagai tren tersendiri","heat":8,"seconds":[18,45],
  "hook":{"id":"Di kota ini, setiap kali [kejadian], [benda] jatuh dari langit.","en":"In this town, every time you [event], [objects] fall from the sky."},
  "why":"Tumpukan benda yang terus bertambah memuaskan secara visual dan bisa dimengerti tanpa suara.",

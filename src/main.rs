@@ -21,7 +21,7 @@ const HELP: &str = "viral3d - video pendek three.js untuk agen AI
   viral3d check <cerita.json>      validasi + skor
   viral3d preview <cerita.json> <hasil.jpg> [nomor beat...]
   viral3d render <cerita.json> [--draft] [opsi]
-  opsi render & preview (disimpan sebagai varian, versi asli tidak tertimpa):
+  bawaan: tokoh faceless, tanpa musik. Untuk naskah lama yang belum begitu:
     --faceless    tokoh tanpa mata & hidung; mulut, alis, dan lainnya tetap
     --no-music    tanpa musik; narasi & efek suara tetap ada
   viral3d library | clean
@@ -37,11 +37,12 @@ fn show(v: &serde_json::Value) {
 fn import(s: &studio::Studio, file: &str, args: &[String]) -> Result<(String, serde_json::Value)> {
     let mut st: story::Story = serde_json::from_slice(&std::fs::read(file).with_context(|| file.to_string())?).with_context(|| format!("{file} bukan cerita yang valid"))?;
     let mut id = story::slug(std::path::Path::new(file).file_stem().and_then(|x| x.to_str()).unwrap_or("video"));
-    if args.iter().any(|x| x == "--faceless") {
+    // Akhiran hanya untuk naskah yang memang berbeda dari bawaan.
+    if args.iter().any(|x| x == "--faceless") && !matches!(st.characters.as_str(), "" | "faceless") {
         st.characters = "faceless".into();
         id += "-faceless";
     }
-    if args.iter().any(|x| x == "--no-music") {
+    if args.iter().any(|x| x == "--no-music") && !matches!(st.music.as_str(), "" | "none") {
         st.music = "none".into();
         id += "-no-music";
     }

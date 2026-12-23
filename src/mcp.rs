@@ -12,12 +12,12 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 use std::sync::Arc;
 
-const GUIDE: &str = "Viral3D membuat video pendek vertikal 3D (three.js) dari naskah JSON, lengkap dengan narasi, musik, efek suara, dan caption.
+const GUIDE: &str = "Viral3D membuat video pendek vertikal 3D (three.js) dari naskah JSON, lengkap dengan narasi, efek suara, dan caption.
 
 ALUR WAJIB
 1. Tanyakan singkat atau simpulkan: niche, tujuan (views/followers/monetisasi/jualan), bahasa. Tampilkan pilihan dari list_options bila pengguna bingung.
-2. recommend_concepts -> sajikan 3 premis konkret bernomor + rekomendasimu. Pengguna yang memilih; bila ia bilang 'terserah', pilih sendiri dan sebutkan alasannya. Pengguna bebas mengganti format, niche, gaya caption, musik, suara, durasi.
-   Tawarkan juga dua opsi ini: characters = face | faceless | none, dan music = none bila ingin tanpa musik.
+2. recommend_concepts -> sajikan 3 premis konkret bernomor + rekomendasimu. Pengguna yang memilih; bila ia bilang 'terserah', pilih sendiri dan sebutkan alasannya. Pengguna bebas mengganti format, niche, gaya caption, suara, durasi.
+   Bawaan: tokoh faceless dan TANPA musik. Jangan menawarkan atau mengisi musik maupun characters = face, kecuali pengguna sendiri yang memintanya.
 3. get_format_guide -> tulis naskah. Baca list_options(section='visual') dan 'props' sebelum menulis.
 4. create_story -> perbaiki lewat edit_story sampai check.score >= 80.
 5. preview_story -> LIHAT gambarnya. Perbaiki tokoh terpotong, prop menutupi wajah, shot membosankan. Ulangi sampai rapi.
@@ -77,7 +77,7 @@ pub struct BeatEdit {
 #[derive(Deserialize, JsonSchema)]
 pub struct EditReq {
     story_id: String,
-    /// Field tingkat atas yang diganti, mis. {"music":"tense","hook_text":"...","voice":"id-ID-GadisNeural"}.
+    /// Field tingkat atas yang diganti, mis. {"hook_text":"...","voice":"id-ID-GadisNeural"}.
     #[serde(default)]
     set: Option<serde_json::Map<String, Value>>,
     /// Diterapkan berurutan.
@@ -169,7 +169,7 @@ pub fn edit(studio: &Studio, r: EditReq) -> anyhow::Result<Value> {
 
 #[tool_router]
 impl Server {
-    #[tool(description = "Lihat semua pilihan: konsep (format, niche, tujuan), visual (lokasi, aksi, kamera, efek, musik), atau props.", annotations(read_only_hint = true))]
+    #[tool(description = "Lihat semua pilihan: konsep (format, niche, tujuan), visual (lokasi, aksi, kamera, efek), atau props.", annotations(read_only_hint = true))]
     async fn list_options(&self, Parameters(r): Parameters<OptionsReq>) -> CallToolResult {
         reply(options(r.section.as_deref().unwrap_or("concepts")))
     }

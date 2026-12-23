@@ -155,7 +155,7 @@ pub fn score(st: &Story, timing: Option<&[(f64, f64)]>, others: &[(String, Strin
     let rep = st.beats.windows(2).filter(|w| w[0].camera.shot == w[1].camera.shot && w[0].camera.focus == w[1].camera.focus && w[0].setting == w[1].setting).count() as f64 / n;
     c.add(5.0, 1.0 - rep * 2.0, "Terlalu banyak shot berurutan dengan bingkai sama; ganti shot atau focus");
     let hush = st.beats.iter().any(|b| b.mute_music || (b.line.trim().is_empty()) || b.pause.unwrap_or(0.0) >= 0.35);
-    c.add(4.0, hush as u8 as f64, "Tambahkan satu momen hening (mute_music / beat tanpa narasi) di sekitar punchline");
+    c.add(4.0, hush as u8 as f64, "Tambahkan satu momen hening (beat tanpa narasi atau pause) di sekitar punchline");
 
     // Interaksi & durasi.
     c.add(3.0, st.description.contains('?') as u8 as f64, "Akhiri description dengan pertanyaan untuk memancing komentar");

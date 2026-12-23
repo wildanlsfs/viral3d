@@ -4,7 +4,6 @@
  "niche": "komedi",
  "language": "id",
  "hook_text": "Jangan bilang 'santai aja'",
- "music": "quirky",
  "seed": 7,
  "description": "Kalimat apa yang paling sering kamu ucapkan? Bayangkan itu jatuh dari langit.",
  "hashtags": [
@@ -209,8 +208,7 @@
      "action": "talk",
      "face": "neutral"
     }
-   ],
-   "mute_music": true
+   ]
   },
   {
    "role": "twist",
@@ -227,7 +225,6 @@
      "face": "love"
     }
    ],
-   "mute_music": true,
    "pause": 0.4
   },
   {
@@ -247,7 +244,6 @@
      "face": "scared"
     }
    ],
-   "mute_music": true,
    "fx": [
     {
      "kind": "dark",
