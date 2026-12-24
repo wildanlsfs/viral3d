@@ -43,9 +43,11 @@ pub struct Story {
     pub hashtags: Vec<String>,
     /// faceless (bawaan; tokoh tanpa mata & hidung; mulut, alis, dan lainnya tetap) | face (hanya bila pengguna memintanya) | none (tanpa tokoh, hanya benda + narasi; actors harus kosong)
     pub characters: String,
+    /// Gaya gambar: toy (bawaan, 3D mainan) | anime (cel-shading, garis tinta, proporsi anime)
+    pub look: String,
     /// none (bawaan; tanpa musik, narasi & efek suara tetap ada). Isi hanya bila pengguna memintanya: quirky | tense | epic | sad | chill
     pub music: String,
-    /// pop (1-2 kata besar) | karaoke | box | none
+    /// pop (1-2 kata besar) | karaoke | box | sinema (tenang, untuk adegan art) | none
     pub caption_style: String,
     /// Nama suara Edge, mis. "id-ID-ArdiNeural", "id-ID-GadisNeural", "en-US-AndrewNeural". "silent" = tanpa suara. Kosong = otomatis dari bahasa.
     pub voice: String,
@@ -138,6 +140,9 @@ pub struct Beat {
     pub label: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub label_t: Option<At>,
+    /// Adegan 2D bergaya anime yang dilukis (lihat list_options visual: arts). Bila diisi, camera/actors/props/fx diabaikan.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub art: Option<String>,
     pub camera: Camera,
     pub actors: Vec<Actor>,
     pub props: Vec<Prop>,
@@ -182,7 +187,7 @@ pub struct Actor {
     /// Arah hadap derajat; 0 = ke kamera, 90 = ke kanan layar.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub facing: Option<f64>,
-    /// idle talk walk run jump dance wave cry panic sit sleep point lift fall celebrate think shock type spin fly sneak push
+    /// idle talk walk run jump dance wave cry panic sit sleep point lift fall celebrate think shock type spin fly sneak push power (kuda-kuda mengumpulkan tenaga)
     pub action: String,
     /// neutral happy sad angry shock smug scared cry dead love sleepy
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -258,8 +263,11 @@ pub struct Prop {
 #[derive(Clone, Debug, Default, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields, default)]
 pub struct Fx {
-    /// spam (hujan benda menumpuk) fountain confetti explode rain snow smoke sparkle shake flash lines dark
+    /// spam (hujan benda menumpuk) fountain confetti explode rain snow smoke sparkle shake flash lines dark aura petals impact
     pub kind: String,
+    /// id tokoh yang diselimuti aura.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub on: Option<String>,
     /// Prop untuk spam/fountain.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub prop: Option<String>,
@@ -281,7 +289,7 @@ pub struct Fx {
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Sfx {
-    /// pop whoosh boom ding coin rise scratch crunch splash boing alarm heartbeat sad tada
+    /// wings wind train rain paper pop whoosh boom ding coin rise scratch crunch splash boing alarm heartbeat sad tada
     pub name: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub t: Option<At>,
@@ -307,6 +315,7 @@ impl Story {
         or(&mut self.format, "custom");
         or(&mut self.language, "id");
         or(&mut self.characters, "faceless");
+        or(&mut self.look, "toy");
         or(&mut self.music, "none");
         or(&mut self.caption_style, "pop");
         if self.speed <= 0.0 {
@@ -355,6 +364,7 @@ impl Story {
             }
         };
         check(&self.characters, "characters", "characters".into());
+        check(&self.look, "looks", "look".into());
         check(&self.music, "music", "music".into());
         if self.caption_style != "none" {
             check(&self.caption_style, "caption_styles", "caption_style".into());
@@ -370,6 +380,9 @@ impl Story {
         for (i, b) in self.beats.iter().enumerate() {
             let n = i + 1;
             check(&b.setting, "settings", format!("beat {n} setting"));
+            if let Some(a) = &b.art {
+                check(a, "arts", format!("beat {n} art"));
+            }
             check(&b.time, "times", format!("beat {n} time"));
             check(&b.camera.shot, "shots", format!("beat {n} camera.shot"));
             check(&b.camera.mv, "moves", format!("beat {n} camera.move"));

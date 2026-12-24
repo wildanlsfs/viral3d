@@ -3,6 +3,10 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from '/v/rounded.js';
 import { Post, groundMat, SURFACE, envMap, shade, human, animal, object, clothMat } from '/v/look.js';
+import { drawArt as lukis } from '/v/gambar.js';
+import { RETRO, drawRetro } from '/v/retro.js';
+const retro = n => RETRO.includes(n), drawArt = (c, n, t, d, l) => (retro(n) ? drawRetro : lukis)(c, n, t, d, l);
+import { animeHuman, toonify, LIGHT, skyDome, auraMesh, emote } from '/v/anime.js';
 
 const D = Math.PI / 180;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -48,7 +52,7 @@ export class Engine {
   }
 
   load(tl) {
-    this.tl = tl; this.story = tl.story; this.shots = new Map(); this.geoCache.clear();
+    this.tl = tl; this.story = tl.story; this.anime = this.story.look === 'anime'; this.post.mLit.uniforms.ink.value = this.anime ? 1.7 * this.W / 1080 : 0; this.shots = new Map(); this.geoCache.clear();
     this.cast = Object.fromEntries((this.story.cast || []).map(c => [c.id, c]));
   }
 
@@ -137,7 +141,7 @@ export class Engine {
   actor(c) {
     const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
     const kind = c.kind || 'human', R = { root, body, parts: {}, kind }, r = rng(hash(c.id)), pick = a => a[Math.floor(r() * a.length)];
-    if (kind === 'human') human(R, body, c, pick, k => this.prop(k));
+    if (kind === 'human') (this.anime ? animeHuman : human)(R, body, c, pick, k => this.prop(k));
     else if (kind.startsWith('object:')) object(R, body, this.prop(kind.slice(7), c.color, c.text));
     else animal(R, body, c, kind);
     R.parts.head = R.head; R.setFace('neutral', 0, false, 0, 0);
@@ -174,7 +178,7 @@ export class Engine {
       case 'wave': if (!q) AR.rotation.z = 2.6 + w(12, 0.35); H.rotation.z = 0.1; break;
       case 'cry': H.rotation.x = 0.28 + w(16, 0.03); up(1.75); bend(1.75); if (!q) { AL.rotation.z = 0.3; AR.rotation.z = -0.3; } B.position.y = w(16, 0.012); break;
       case 'panic': B.rotation.y = w(5, 0.5); if (!q) { AL.rotation.z = -2.6 + w(19, 0.45); AR.rotation.z = 2.6 + w(21, 0.45); } LL.rotation.x = w(17, 0.6); LR.rotation.x = -w(17, 0.6); B.position.y = Math.abs(w(17)) * 0.08; H.rotation.y = w(9, 0.4); break;
-      case 'sit': LL.rotation.x = LR.rotation.x = -1.5; knee(1.35); B.position.y = q ? 0 : -0.12; up(0.4); bend(0.8); break;
+      case 'sit': LL.rotation.x = LR.rotation.x = -1.5; knee(1.35); B.position.y = q ? 0 : -(R.sit || 0.12); up(0.4); bend(0.8); break;
       case 'sleep': B.rotation.x = -90 * D; B.position.y = 0.75 + w(2, 0.015); B.position.z = 0.8; break;
       case 'point': if (!q) { AR.rotation.x = -1.5; AR.rotation.z = -0.1 + w(8, 0.05); } bend(0.3, 0.02); B.rotation.x = 0.06; break;
       case 'lift': { const k = 0.5 + 0.5 * w(5); up(0.5 + k * 2.4); B.position.y -= (1 - k) * 0.05; break; }
@@ -182,6 +186,7 @@ export class Engine {
       case 'celebrate': up(2.8 + w(14, 0.25)); B.position.y = Math.abs(w(9)) * 0.32; LL.rotation.x = w(9, 0.25); if (!q) { AL.rotation.z = -0.35; AR.rotation.z = 0.35; } break;
       case 'think': if (!q) { AR.rotation.x = -0.95; AR.rotation.z = -0.35; AL.rotation.x = -0.45; AL.rotation.z = 0.3; bend(1.5, 2.0); } H.rotation.z = 0.14 + w(2, 0.04); break;
       case 'shock': { const k = outBack(t / 0.2); B.scale.y = 1 + 0.1 * (1 - clamp(t / 0.3)); if (!q) { AL.rotation.z = -1.3 * k; AR.rotation.z = 1.3 * k; } H.position.y = (H.userData.y ??= H.position.y) + 0.05 * k; B.position.x = w(45, 0.012); break; }
+      case 'power': { const k = outBack(t / 0.25), j = Math.sin(t * 60) * 0.008; B.position.y = -0.05 * k; B.position.x = j; B.rotation.x = -0.05 * k; H.rotation.x = -0.08 * k; if (!q) { AL.rotation.z = -0.62 * k; AR.rotation.z = 0.62 * k; AL.rotation.x = AR.rotation.x = 0.3 * k; bend(1.25 * k); LL.rotation.z = -0.26 * k; LR.rotation.z = 0.26 * k; knee(0.12); } break; }
       case 'type': bend(0.85); up(0.6); if (!q) { AL.rotation.x += w(26, 0.13); AR.rotation.x += w(23, 0.13); } H.rotation.x = 0.13; break;
       case 'spin': B.rotation.y = T * 9; if (!q) { AL.rotation.z = -1.5; AR.rotation.z = 1.5; } break;
       case 'fly': B.rotation.x = 1.15; B.position.y = 0.9 + w(3, 0.1); up(2.9); LL.rotation.x = w(10, 0.2); LR.rotation.x = -w(10, 0.2); break;
@@ -192,7 +197,7 @@ export class Engine {
     const bl = ((t + ph * 3.1) % 2.7) < 0.12;
     let ex = a.face || { cry: 'cry', panic: 'scared', shock: 'shock', celebrate: 'happy', dance: 'happy', sleep: 'sleepy', fall: 'dead', run: 'scared', wave: 'happy' }[a.action] || 'neutral';
     if (a.face_then && t >= (a.face_t ?? dur * 0.5)) ex = a.face_then;
-    R.setFace(ex, open, bl, t, ph);
+    R.ex = ex; R.setFace(ex, open, bl, t, ph);
   }
 
   // ---------- latar ----------
@@ -202,11 +207,12 @@ export class Engine {
     const slab = (w, d, color, x = 0, z = 0, y = 0, h = 0.2) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), groundMat(color, w, d, rng(7))); m.position.set(x, y - h / 2, z); if (SURFACE[color] === 'grass' && w > 50) lawn = color; m.receiveShadow = true; g.add(m); return m; };
     const wall = (w, h, color, x, y, z, ry = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.2), this.mat(color)); m.position.set(x, y, z); m.rotation.y = ry * D; m.receiveShadow = true; g.add(m); };
     const pick = a => a[Math.floor(r() * a.length)];
-    const clouds = () => { for (let i = 0; i < 7; i++) add('cloud', -26 + r() * 52, -30 - r() * 25, { y: 13 + r() * 12, s: 2 + r() * 2.2 }); };
+    const clouds = () => { if (this.anime) return; for (let i = 0; i < 7; i++) add('cloud', -26 + r() * 52, -30 - r() * 25, { y: 13 + r() * 12, s: 2 + r() * 2.2 }); };
     const room = (wc, fc) => { slab(9, 13.2, fc, 0, 2.5); wall(9, 9, wc, 0, 4.5, -4); { const m = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), this.mat(wc)); m.position.set(0, 4.5, 9); m.rotation.y = Math.PI; g.add(m); } wall(13.2, 9, new THREE.Color(wc).multiplyScalar(0.9).getStyle(), -4.4, 4.5, 2.5, 90); wall(13.2, 9, new THREE.Color(wc).multiplyScalar(0.9).getStyle(), 4.4, 4.5, 2.5, 90); wall(9, 0.24, '#ffffff', 0, 0.12, -3.86); };
     const pic = (x, y, w, h, c) => { const m = this.box(w, h, 0.08, '#ffffff', 0.02); m.position.set(x, y, -3.86); g.add(m); const i = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.86, h * 0.84), new THREE.MeshBasicMaterial({ color: c })); i.position.set(x, y, -3.81); g.add(i); };
     const windowC = { day: '#a9e2ff', sunset: '#ffbe86', night: '#223372' }[time];
     switch (name) {
+      case 'rooftop': slab(13, 17, '#cfd3da', 0, -1.5); for (let i = -3; i <= 3; i++) for (const y of [0.55, 1.1, 1.65]) { const m = this.box(2, 0.05, 0.05, '#8fa3b8', 0.01); m.position.set(i * 2, y, -7); g.add(m); } for (let i = -13; i <= 13; i++) { const m = this.box(0.05, 1.7, 0.05, '#8fa3b8', 0.01); m.position.set(i * 0.5, 0.85, -7); g.add(m); } { const m = this.box(3.4, 3, 2.6, '#e8e2d4', 0.05); m.position.set(-4.6, 1.5, -4.6); g.add(m); } add('door', -4.6, -3.2, { s: 0.95 }); add('bench', 3.6, -5, { ry: -20 }); for (let i = 0; i < 9; i++) add('tower', -26 + i * 6.5, -30 - r() * 10, { y: -14.5, color: pick(HOUSE), s: 1.5 }); clouds(); break;
       case 'street': case 'kampung': {
         const kp = name === 'kampung', half = kp ? 2.3 : 3;
         slab(140, 140, kp ? '#93bd63' : '#86c667', 0, -40); slab(half * 2, 120, kp ? '#b99a72' : '#5d6473', 0, -40, 0.02);
@@ -248,7 +254,7 @@ export class Engine {
   // Rumput, bunga, dan bukit di kejauhan.
   lawn(g, color, half, r) {
     const blades = []; for (let i = 0; i < 6; i++) { const b = new THREE.ConeGeometry(0.022, 0.2 + (i % 3) * 0.05, 4); b.translate(0, 0.1, 0); b.rotateX((r() - 0.5) * 0.9); b.rotateZ((r() - 0.5) * 0.9); b.translate((r() - 0.5) * 0.16, 0, (r() - 0.5) * 0.16); blades.push(paint(b, '#ffffff')); }
-    const n = 2600, m = new THREE.InstancedMesh(merge(blades), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 }), n), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
+    const n = this.anime ? 420 : 2600, m = new THREE.InstancedMesh(merge(blades), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 }), n), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
     const spot = () => { const s = half ? (r() < 0.5 ? -1 : 1) : 1, x = half ? s * (half + r() * r() * 11) : (r() - 0.5) * 20; return new THREE.Vector3(x, 0, 5 - r() * 26); };
     for (let i = 0; i < n; i++) { const k = 0.7 + r() * 0.9; M.compose(spot(), Q.setFromAxisAngle(Y, r() * 6.3), new THREE.Vector3(k, k, k)); m.setMatrixAt(i, M); m.setColorAt(i, new THREE.Color(shade(color, 0.8 + r() * 0.4))); } m.receiveShadow = true; m.frustumCulled = false; g.add(m);
     const pt = []; for (let i = 0; i < 5; i++) { const p = new THREE.SphereGeometry(0.035, 8, 6); p.scale(1, 0.5, 1); p.translate(Math.cos(i * 1.257) * 0.045, 0.2, Math.sin(i * 1.257) * 0.045); pt.push(paint(p, '#ffffff')); } const st = new THREE.CylinderGeometry(0.008, 0.008, 0.2, 5); st.translate(0, 0.1, 0); pt.push(paint(st, '#4c8f3a')); const ce = new THREE.SphereGeometry(0.028, 8, 6); ce.translate(0, 0.215, 0); pt.push(paint(ce, '#ffc93c'));
@@ -273,7 +279,12 @@ export class Engine {
     scene.add(new THREE.HemisphereLight('#ffffff', s.ground, s.hemi * 0.42));
     const sun = new THREE.DirectionalLight(s.sun, s.sunI); sun.position.set(...s.dir); sun.castShadow = true;
     sun.shadow.mapSize.set(4096, 4096); sun.shadow.radius = 3.2; const sc = sun.shadow.camera, sr = ['aerial', 'top', 'wide'].includes(b.camera?.shot) ? 13 : 9; sc.left = -sr; sc.right = sr; sc.top = sr; sc.bottom = -sr; sc.far = 50; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; sun.target.position.set(0, 0, -2); scene.add(sun, sun.target);
-    const fill = new THREE.DirectionalLight('#dfe9ff', 0.45), rim = new THREE.DirectionalLight(time === 'sunset' ? '#ffb27a' : '#ffffff', time === 'night' ? 1.6 : 1.3); fill.position.set(-4, 4, 10); rim.position.set(-5, 7, -9); scene.add(fill, rim);
+    if (this.anime) { // satu matahari + bayangan ungu: dua nada tegas, tanpa pantulan
+      const A = LIGHT[time] || LIGHT.day; for (const o of [...scene.children]) if (o.isHemisphereLight) scene.remove(o);
+      scene.environment = null; sun.color.set(A.sun); sun.intensity = A.sunI; sun.position.set(...A.dir); sun.shadow.radius = 1; scene.add(new THREE.AmbientLight(A.amb, A.ambI));
+      if (!OVERRIDE_SKY[name] && name !== 'stage') { scene.fog.color.set(A.fog); scene.add(skyDome(A, rng(hash(name) ^ seed), time, true)); }
+    }
+    const fill = new THREE.DirectionalLight('#dfe9ff', 0.45), rim = new THREE.DirectionalLight(time === 'sunset' ? '#ffb27a' : '#ffffff', time === 'night' ? 1.6 : 1.3); fill.position.set(-4, 4, 10); rim.position.set(-5, 7, -9); if (!this.anime) scene.add(fill, rim);
     const world = this.setting(name, seed, time); scene.add(world);
     const S = { b, scene, world, actors: [], props: [], fx: [], bubbles: [] };
     for (const [k, a] of (b.actors || []).entries()) {
@@ -288,6 +299,7 @@ export class Engine {
     }
     for (const p of b.props || []) { const o = this.prop(p.kind, p.color, p.text); scene.add(o); S.props.push({ p, o }); }
     for (const [k, f] of (b.fx || []).entries()) S.fx.push(this.fxInit(f, scene, seed + k * 77 + i * 13, b));
+    if (this.anime) toonify(scene);
     // Pemanasan: dua shot terakhir saja yang disimpan agar memori tetap kecil.
     this.shots.set(i, S);
     for (const k of this.shots.keys()) if (this.shots.size > 3 && k !== i) { this.drop(this.shots.get(k)); this.shots.delete(k); }
@@ -307,9 +319,10 @@ export class Engine {
     R.root.position.set(px, (a.y || 0) + (a.enter === 'drop' ? 7 * (1 - clamp(t / 0.35) ** 2) : 0), pz); R.root.rotation.y = ry; R.root.scale.setScalar(Math.max(0.001, s)); R.s = s;
   }
   fxInit(f, scene, seed, b) {
-    const r = rng(seed), F = { f, items: [] }, at = f.at || [0, 0, 0]; const n = Math.min(260, f.count || { spam: 90, fountain: 60, confetti: 170, explode: 60, rain: 220, snow: 200, smoke: 22, sparkle: 40 }[f.kind] || 0);
+    const r = rng(seed), F = { f, items: [] }, at = f.at || [0, 0, 0]; const n = Math.min(260, f.count || { spam: 90, fountain: 60, confetti: 170, explode: 60, rain: 220, snow: 200, smoke: 22, sparkle: 40, petals: 90 }[f.kind] || 0);
     const inst = (geo, mat, cnt) => { const m = new THREE.InstancedMesh(geo, mat, cnt); m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return m; };
     F.at = at; F.t0 = f.t ?? 0; F.n = n;
+    if (f.kind === 'aura') { F.aura = auraMesh(f.color); F.aura.position.set(at[0] || 0, at[1] || 0, at[2] || 0); scene.add(F.aura); return F; }
     if (f.kind === 'spam' || f.kind === 'fountain') {
       const g = this.propGeo(f.prop || 'coin', f.color); F.meshes = [g.lit && inst(g.lit, this.lit, n), g.glow && inst(g.glow, this.glow, n)].filter(Boolean); if (g.lit) { F.meshes[0].castShadow = F.meshes[0].receiveShadow = true; }
       const sz = g.box.getSize(new THREE.Vector3()), k = clamp(0.95 / Math.max(sz.x, sz.y, sz.z), 0.12, 1.3) * (f.scale || 1), cell = 0.7 * Math.max(sz.x, sz.z) * k, spread = f.spread || 3, span = Math.max(0.5, Math.min((b.dur - F.t0) * 0.75, 2.6)), h = Math.max(sz.y, 0.12) * k;
@@ -318,16 +331,17 @@ export class Engine {
         const a = r() * 6.283, d = Math.sqrt(r()) * spread, x = at[0] + Math.cos(a) * d, z = (at[2] ?? 0) + Math.sin(a) * d * 0.8, key = Math.round(x / cell) + ',' + Math.round(z / cell), st = grid.get(key) || 0; grid.set(key, st + 1);
         F.items.push({ x, z, y: st * h * 0.62, t: f.kind === 'spam' ? span * Math.pow(i / n, 0.75) : i / n * span, rx: r() * 6, ry: r() * 6, rz: r() * 6, vx: (r() - 0.5) * 4, vz: (r() - 0.35) * 3.5, vy: 6 + r() * 4, k: k * (0.85 + r() * 0.35), flat: (r() - 0.5) * 0.7 });
       }
-    } else if (['confetti', 'explode', 'rain', 'snow', 'smoke', 'sparkle'].includes(f.kind)) {
-      const geo = { confetti: new THREE.BoxGeometry(0.11, 0.015, 0.07), explode: new THREE.BoxGeometry(0.2, 0.2, 0.2), rain: new THREE.BoxGeometry(0.018, 0.55, 0.018), snow: new THREE.SphereGeometry(0.045, 6, 5), smoke: new THREE.SphereGeometry(0.5, 14, 10), sparkle: new THREE.OctahedronGeometry(0.05) }[f.kind];
+    } else if (['confetti', 'explode', 'rain', 'snow', 'smoke', 'sparkle', 'petals'].includes(f.kind)) {
+      const geo = { confetti: new THREE.BoxGeometry(0.11, 0.015, 0.07), explode: this.anime ? new THREE.SphereGeometry(0.26, 12, 9) : new THREE.BoxGeometry(0.2, 0.2, 0.2), rain: new THREE.BoxGeometry(0.018, 0.55, 0.018), snow: new THREE.SphereGeometry(0.045, 6, 5), smoke: new THREE.SphereGeometry(0.5, 14, 10), sparkle: new THREE.OctahedronGeometry(0.05), petals: new THREE.SphereGeometry(0.06, 8, 6).scale(1, 0.14, 0.62) }[f.kind];
       const mat = new THREE.MeshBasicMaterial({ transparent: f.kind === 'smoke' || f.kind === 'rain', opacity: f.kind === 'smoke' ? 0.6 : f.kind === 'rain' ? 0.55 : 1 });
-      const m = inst(geo, mat, n); F.meshes = [m]; const pal = { confetti: ['#ff4d5e', '#ffd23f', '#3fd36a', '#58c4ff', '#c77dff'], explode: ['#ff5a1f', '#ffb02e', '#ffe066', '#4a4a52'], rain: ['#bfe4ff'], snow: ['#ffffff'], smoke: ['#d9dce3', '#b9bdc8'], sparkle: ['#fff3a8', '#ffffff'] }[f.kind];
+      const m = inst(geo, mat, n); F.meshes = [m]; const pal = { confetti: ['#ff4d5e', '#ffd23f', '#3fd36a', '#58c4ff', '#c77dff'], explode: ['#ff5a1f', '#ffb02e', '#ffe066', '#4a4a52'], rain: ['#bfe4ff'], snow: ['#ffffff'], smoke: ['#d9dce3', '#b9bdc8'], sparkle: ['#fff3a8', '#ffffff'], petals: ['#ffb7cf', '#ff9dbd', '#ffd9e6'] }[f.kind];
       for (let i = 0; i < n; i++) { m.setColorAt(i, new THREE.Color(f.color || pal[i % pal.length])); F.items.push({ a: r() * 6.283, b: r(), c: r(), d: r(), e: r(), r: r() * 6 }); }
     }
     return F;
   }
   fxStep(F, t, S) {
     const { f, at } = F, T = t - F.t0; const M = new THREE.Matrix4(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), E = new THREE.Euler(), K = new THREE.Vector3();
+    if (F.aura) { const u = F.aura.material.uniforms, q = Math.floor(t * 12) / 12; u.t.value = q; u.k.value = T < 0 ? 0 : outBack(T / 0.3); F.aura.visible = T >= 0; const R = S.actors.find(a => a.a.id === f.on); if (R) { F.aura.position.copy(R.root.position); F.aura.scale.setScalar(1); } return; }
     if (!F.meshes) return;
     for (const [i, o] of F.items.entries()) {
       let k = 0;
@@ -338,6 +352,7 @@ export class Engine {
         case 'explode': { const e = outCubic(T / 0.9); k = Math.max(0, 1.6 - T * 1.5) * (0.6 + o.b); P.set((at[0] || 0) + Math.cos(o.a) * (0.4 + o.c * 4) * e, (at[1] || 0.8) + (o.d * 4.4 - 0.6) * e - T * T * 1.6, (at[2] || 0) + Math.sin(o.a) * (0.4 + o.e * 3.4) * e); E.set(o.r + T * 8, T * 9, 0); break; }
         case 'rain': k = 1; P.set((o.b - 0.5) * 13, 9 - ((T * 13 + o.c * 9) % 9), (o.d - 0.75) * 15); E.set(0, 0, 0.06); break;
         case 'snow': k = 1; P.set((o.b - 0.5) * 13 + Math.sin(T + o.a) * 0.4, 9 - ((T * 1.7 + o.c * 9) % 9), (o.d - 0.75) * 15); E.set(0, 0, 0); break;
+        case 'petals': k = 1; P.set(((o.b * 13 + T * (1.1 + o.e)) % 13) - 6.5, 7 - ((T * (0.7 + o.d * 0.5) + o.c * 7) % 7), (o.d - 0.72) * 11 + Math.sin(T * 1.6 + o.a) * 0.3); E.set(o.r + T * 2.2, T * 1.4, o.a + T * 1.7); break;
         case 'smoke': { const u = (T * 0.55 + o.c) % 1; if (T * 0.55 + 0.02 < u && T < 1.8) break; k = (0.3 + u * 1.3) * (1 - u); P.set((at[0] || 0) + Math.cos(o.a) * (0.25 + u) * o.b, (at[1] || 0.2) + u * 3.2, (at[2] || 0) + Math.sin(o.a) * (0.25 + u) * o.b); E.set(0, 0, 0); break; }
         case 'sparkle': k = Math.max(0, Math.sin(T * 5 + o.a)); P.set((at[0] || 0) + (o.b - 0.5) * 3, (at[1] || 1.2) + (o.c - 0.5) * 2.8, (at[2] || 0) - o.d * 1.6); E.set(T * 2, T * 3, 0); break;
       }
@@ -350,10 +365,13 @@ export class Engine {
   draw(time) {
     const tl = this.tl; time = clamp(time, 0, tl.duration - 1e-4);
     let i = tl.beats.findIndex(b => time < b.start + b.dur); if (i < 0) i = tl.beats.length - 1;
+    const art = tl.beats[i]; if (art.art) { const u = time - art.start, pv = tl.beats[i - 1]; drawArt(this.ctx, art.art, u, art.dur, this.story.language);
+      if (pv?.art && u < 0.3 && art.art !== 'jendela' && !retro(art.art)) { // adegan lama terus bergerak selama larut ke adegan baru
+        this.old ??= Object.assign(document.createElement('canvas'), { width: this.W, height: this.H }); const o = this.old.getContext('2d'); drawArt(o, pv.art, pv.dur + u, pv.dur); this.ctx.save(); this.ctx.globalAlpha = 1 - smooth(u / 0.3); this.ctx.drawImage(this.old, 0, 0); this.ctx.restore(); } this.overlay({ b: art, actors: [], fx: [] }, time - art.start, time, i); return; }
     const S = this.build(i), b = S.b, t = time - b.start;
     for (const o of S.world.children) if (o.userData.order != null) { const k = b.build ? outBack((t - o.userData.order * 0.028) / 0.42) : 1; o.scale.setScalar(Math.max(0.001, o.userData.s * k)); }
     for (const R of S.actors) {
-      this.place(R, R.a, t, b.dur); this.pose(R, R.a, t, b.dur, R.ph, b.words);
+      this.place(R, R.a, t, b.dur); this.pose(R, R.a, this.anime ? Math.floor(t * 12) / 12 : t, b.dur, R.ph, b.words); // anime digambar 12 gambar/detik
       const L = R.a.lose;
       if (L && R.lost) {
         const gone = t >= L.t, u = t - L.t; R.parts[L.part].visible = !gone; R.lost.d.visible = gone;
@@ -406,8 +424,8 @@ export class Engine {
     const fit = (w, h, zf) => Math.max(h / (2 * half * 0.6), w / (2 * half * cam.aspect * 0.86)) + zf;
     switch (shot) {
       case 'medium': d = Math.max(3.1, F.h * 2.3); L.y -= F.prop ? 0 : F.h * 0.14; break;
-      case 'close': d = Math.max(1.6, F.h * (F.prop ? 1.9 : 1.22)); pitch = 1 * D; break;
-      case 'extreme': d = Math.max(1.0, F.h * (F.prop ? 1.3 : 0.76)); pitch = 0; break;
+      case 'close': d = Math.max(F.R?.tight ? 1.2 : 1.6, F.h * (F.prop ? 1.9 : 1.22) * (F.R?.tight || 1)); pitch = 1 * D; break;
+      case 'extreme': d = Math.max(F.R?.tight ? 0.8 : 1.0, F.h * (F.prop ? 1.3 : 0.76) * (F.R?.tight || 1)); pitch = 0; break;
       case 'low': d = Math.max(2.8, F.h * 1.9); pitch = -13 * D; L.y -= F.h * 0.1; break;
       case 'top': d = fit(ew, eh * 0.8 + (e.max.z - e.min.z), 2.5); pitch = 58 * D; L.set((e.min.x + e.max.x) / 2, 0.8, (e.min.z + e.max.z) / 2); break;
       case 'aerial': d = 25; pitch = 36 * D; L.set(0, 1, -7); break;
@@ -449,12 +467,19 @@ export class Engine {
   wrap(s, size, max) { const c = this.ctx; c.font = `900 ${size}px Mont`; const out = []; let l = ''; for (const w of s.split(/\s+/)) { const n = l ? l + ' ' + w : w; if (c.measureText(n).width > max && l) { out.push(l); l = w; } else l = n; } if (l) out.push(l); return out; }
   overlay(S, t, time, i) {
     const c = this.ctx, { W, H } = this, u = W / 1080, b = S.b;
-    const g = c.createRadialGradient(W / 2, H * 0.46, H * 0.36, W / 2, H * 0.5, H * 0.72); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.34)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const g = c.createRadialGradient(W / 2, H * 0.46, H * 0.36, W / 2, H * 0.5, H * 0.72); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, this.anime ? 'rgba(20,10,50,.2)' : 'rgba(0,0,0,.34)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     for (const F of S.fx) {
       const T = t - F.t0; if (T < 0) continue;
+      if (F.f.kind === 'impact' && T < 0.2) { // bingkai benturan: hitam-putih lalu negatif
+        const neg = T >= 0.1; c.save(); c.filter = `grayscale(1) contrast(6) ${neg ? 'invert(1)' : ''}`; c.drawImage(this.gl, 0, 0, W, H); c.restore(); }
       if (F.f.kind === 'dark') { c.fillStyle = `rgba(4,4,14,${0.62 * clamp(T / 0.35)})`; c.fillRect(0, 0, W, H); }
       if (F.f.kind === 'flash' || F.f.kind === 'explode') { const a = (F.f.kind === 'flash' ? 0.95 : 0.7) * (1 - T / 0.22); if (a > 0) { c.fillStyle = `rgba(255,255,255,${a})`; c.fillRect(0, 0, W, H); } }
       if (F.f.kind === 'lines') { const r = rng(Math.floor(time * 15) + 5); c.fillStyle = 'rgba(255,255,255,.75)'; for (let n = 0; n < 46; n++) { const a = r() * 6.283, R0 = H * (0.36 + r() * 0.12), w = 0.006 + r() * 0.014; c.beginPath(); c.moveTo(W / 2 + Math.cos(a) * R0 * 0.72, H * 0.45 + Math.sin(a) * R0); c.lineTo(W / 2 + Math.cos(a - w) * H, H * 0.45 + Math.sin(a - w) * H); c.lineTo(W / 2 + Math.cos(a + w) * H, H * 0.45 + Math.sin(a + w) * H); c.fill(); } }
+    }
+    if (this.anime) for (const R of S.actors) { // simbol emosi di samping kepala
+      if (R.parts.head && !R.parts.head.visible) continue;
+      const v = R.root.position.clone().add(new THREE.Vector3(0, R.headY * R.s + R.body.position.y, 0)), e = v.clone().add(new THREE.Vector3(0, 0.42 * R.s, 0)); v.project(this.cam); e.project(this.cam); if (v.z > 1) continue;
+      emote(c, R.ex, (v.x + 1) / 2 * W, (1 - v.y) / 2 * H, Math.min(Math.abs(e.y - v.y) / 2 * H, 330 * u), t);
     }
     // balon ucapan & label nama mengikuti tokoh
     for (const R of S.actors) {
@@ -476,8 +501,12 @@ export class Engine {
   caption(b, t) {
     const st = this.story.caption_style || 'pop', { W, H } = this, u = W / 1080, y = H * 0.69, c = this.ctx; if (st === 'none') return;
     const gs = b.groups; let gi = -1; for (let n = 0; n < gs.length; n++) if (t >= gs[n].t - 0.02) gi = n; if (gi < 0) return;
-    const g = gs[gi]; if (t > g.t + g.d + 0.45) return;
+    const g = gs[gi]; if (t > g.t + g.d + 0.45 && st !== 'sinema') return;
     const k = lerp(1.2, 1, outCubic((t - g.t) / 0.12)), txt = st === 'pop' ? g.text.toUpperCase() : g.text;
+    if (st === 'sinema') { // takarir tenang, tidak menutupi gambar
+      const z = 60 * u, lines = [[]]; let lw = 0; c.save(); c.font = `900 ${z}px Mont`; c.textAlign = 'left'; c.textBaseline = 'middle'; c.lineJoin = 'round'; const sp = z * 0.3;
+      for (const q of gs) for (const w of q.words) { const ww = c.measureText(w.w).width; if (lw + ww > W * 0.8 && lw) { lines.push([]); lw = 0; } lines[lines.length - 1].push({ s: w.w, x: lw, ww, t: w.t, hot: q.hot }); lw += ww + sp; }
+      lines.forEach((l, n) => { const e = l[l.length - 1], x0 = W / 2 - (e.x + e.ww) / 2, y0 = H * 0.79 + (n - (lines.length - 1) / 2) * z * 1.28; for (const w of l) { const k = clamp((t - w.t + 0.03) / 0.14); if (!k) continue; c.globalAlpha = k; c.shadowColor = 'rgba(20,8,40,.8)'; c.shadowBlur = 20 * u; c.lineWidth = z * 0.2; c.strokeStyle = 'rgba(26,14,46,.9)'; c.strokeText(w.s, x0 + w.x, y0); c.shadowBlur = 0; c.fillStyle = w.hot ? '#ffe39a' : '#fffaf0'; c.fillText(w.s, x0 + w.x, y0); } }); c.restore(); return; }
     let size = (st === 'pop' ? 112 : 78) * u; c.font = `900 ${size}px Mont`; const mw = c.measureText(txt).width; if (mw > W * 0.84) size *= W * 0.84 / mw;
     if (st === 'pop') this.text(txt, W / 2, y, size, { k, fill: g.hot ? '#ffe14d' : '#fff' });
     else {

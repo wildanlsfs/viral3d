@@ -58,6 +58,9 @@ fn router(c: Arc<Ctx>) -> Router {
         .route("/v/rounded.js", js("vendor/rounded.js", include_str!("../web/vendor/rounded.js")))
         .route("/v/engine.js", js("engine.js", include_str!("../web/engine.js")))
         .route("/v/look.js", js("look.js", include_str!("../web/look.js")))
+        .route("/v/gambar.js", js("gambar.js", include_str!("../web/gambar.js")))
+        .route("/v/retro.js", js("retro.js", include_str!("../web/retro.js")))
+        .route("/v/anime.js", js("anime.js", include_str!("../web/anime.js")))
         .route("/v/props.json", js("props.json", include_str!("../web/props.json")))
         .route("/v/font.ttf", get(|| async { include_bytes!("../web/vendor/montserrat-900.ttf").as_slice().into_response() }))
         .route(&format!("{base}/timeline"), get(|State(c): S| async move { Json(c.timeline.clone()) }))
@@ -183,14 +186,20 @@ pub fn workers() -> usize {
 }
 
 pub async fn video(timeline: Value, duration: f64, wav: &Path, out: &Path, tmp: &Path, progress: &AtomicU32) -> Result<()> {
-    let n = (duration * 30.0).round() as usize;
-    let times = (0..n).map(|i| i as f64 / 30.0).collect();
+    // Adegan 2D dirender 60 fps supaya rambut, kain, dan kamera mengalir.
+    let fps = timeline["fps"].as_f64().unwrap_or(30.0);
+    let rate = fps.to_string();
+    let n = (duration * fps).round() as usize;
+    let times = (0..n).map(|i| i as f64 / fps).collect();
     let part = out.with_extension("part.mp4");
     let w = wav.to_string_lossy();
+    // Perata volume menghasilkan NaN bila seluruh suara hening, jadi dilewati untuk video tanpa bunyi.
+    let silent = std::fs::read(wav)?.iter().skip(44).all(|b| *b == 0);
+    let level = if silent { "anull" } else { "loudnorm=I=-14:TP=-1.5:LRA=9" };
     let mut ff = ffmpeg(
-        &["-f", "image2pipe", "-framerate", "30", "-c:v", "mjpeg", "-i", "-", "-i", &w, "-map", "0:v", "-map", "1:a",
+        &["-f", "image2pipe", "-framerate", &rate, "-c:v", "mjpeg", "-i", "-", "-i", &w, "-map", "0:v", "-map", "1:a",
           "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-maxrate", "14M", "-bufsize", "28M",
-          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-af", "loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart"],
+          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-af", level, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart"],
         &part,
     )?;
     let mut pipe = ff.stdin.take().unwrap();

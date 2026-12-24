@@ -24,6 +24,7 @@ const HELP: &str = "viral3d - video pendek three.js untuk agen AI
   bawaan: tokoh faceless, tanpa musik. Untuk naskah lama yang belum begitu:
     --faceless    tokoh tanpa mata & hidung; mulut, alis, dan lainnya tetap
     --no-music    tanpa musik; narasi & efek suara tetap ada
+    --anime       pakai gaya anime (disimpan sebagai varian)
   viral3d library | clean
   viral3d doctor                   cek ffmpeg, Chrome, uv
 
@@ -45,6 +46,10 @@ fn import(s: &studio::Studio, file: &str, args: &[String]) -> Result<(String, se
     if args.iter().any(|x| x == "--no-music") && !matches!(st.music.as_str(), "" | "none") {
         st.music = "none".into();
         id += "-no-music";
+    }
+    if args.iter().any(|x| x == "--anime") && st.look != "anime" {
+        st.look = "anime".into();
+        id += "-anime";
     }
     let v = s.save(st, Some(id.clone()))?;
     Ok((id, v))

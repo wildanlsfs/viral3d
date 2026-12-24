@@ -126,5 +126,5 @@ pub fn build(story: &Story, sp: &[Speech], w: u32, h: u32) -> Timeline {
     }
     let mut meta = serde_json::to_value(story).unwrap();
     meta.as_object_mut().unwrap().remove("beats");
-    Timeline { json: json!({"story": meta, "beats": beats, "duration": t, "width": w, "height": h, "fps": 30}), starts, duration: t, warnings }
+    Timeline { json: json!({"story": meta, "beats": beats, "duration": t, "width": w, "height": h, "fps": if story.beats.iter().any(|b| b.art.is_some()) { 60 } else { 30 }}), starts, duration: t, warnings }
 }

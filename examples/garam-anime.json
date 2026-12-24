@@ -1,0 +1,767 @@
+{
+ "title": "Kalau Beli Garam Jadi Anime",
+ "format": "what_if",
+ "niche": "komedi",
+ "language": "id",
+ "look": "anime",
+ "hook_text": "Kalau beli garam jadi anime",
+ "seed": 12,
+ "description": "Kegiatan sepele apa lagi yang cocok dijadikan anime?",
+ "hashtags": [
+  "anime",
+  "animeindonesia",
+  "animasi3d",
+  "ceritalucu"
+ ],
+ "cast": [
+  {
+   "id": "raka",
+   "hair": "spiky",
+   "hair_color": "#3a4fa0",
+   "shirt": "#3558b8",
+   "skin": "#ffdcc2",
+   "voice": "id-ID-ArdiNeural",
+   "pitch": 25,
+   "pants": "#2c3350"
+  },
+  {
+   "id": "bayu",
+   "hair": "short",
+   "hair_color": "#d9dcec",
+   "shirt": "#cf3346",
+   "skin": "#f3c6a2",
+   "voice": "id-ID-ArdiNeural",
+   "pitch": -20,
+   "pants": "#3a2f45"
+  },
+  {
+   "id": "ibu",
+   "hair": "hijab",
+   "hair_color": "#f3a9c4",
+   "shirt": "#7a4fa8",
+   "skin": "#f7cfae",
+   "voice": "id-ID-GadisNeural"
+  },
+  {
+   "id": "penjaga",
+   "hair": "bun",
+   "hair_color": "#5a3428",
+   "shirt": "#2e8b6b",
+   "skin": "#e9b58c",
+   "voice": "id-ID-GadisNeural",
+   "pitch": -15
+  },
+  {
+   "id": "oyen",
+   "kind": "cat"
+  }
+ ],
+ "custom_props": {
+  "garam": [
+   {
+    "shape": "box",
+    "color": "#ffffff",
+    "size": [
+     0.62,
+     0.86,
+     0.3
+    ],
+    "pos": [
+     0,
+     0.45,
+     0
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#2f7de0",
+    "size": [
+     0.64,
+     0.42,
+     0.32
+    ],
+    "pos": [
+     0,
+     0.45,
+     0
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#2f7de0",
+    "size": [
+     0.6,
+     0.07,
+     0.1
+    ],
+    "pos": [
+     0,
+     0.92,
+     0
+    ]
+   },
+   {
+    "shape": "text",
+    "color": "#ffffff",
+    "size": [
+     0.56,
+     0.26
+    ],
+    "pos": [
+     0,
+     0.46,
+     0.18
+    ],
+    "text": "GARAM"
+   }
+  ],
+  "gula": [
+   {
+    "shape": "box",
+    "color": "#ffffff",
+    "size": [
+     0.62,
+     0.86,
+     0.3
+    ],
+    "pos": [
+     0,
+     0.45,
+     0
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#e8486b",
+    "size": [
+     0.64,
+     0.42,
+     0.32
+    ],
+    "pos": [
+     0,
+     0.45,
+     0
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#e8486b",
+    "size": [
+     0.6,
+     0.07,
+     0.1
+    ],
+    "pos": [
+     0,
+     0.92,
+     0
+    ]
+   },
+   {
+    "shape": "text",
+    "color": "#ffffff",
+    "size": [
+     0.56,
+     0.26
+    ],
+    "pos": [
+     0,
+     0.46,
+     0.18
+    ],
+    "text": "GULA"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "role": "hook",
+   "line": "Kalau hidupmu jadi *anime*, beli *garam* pun jadi *pertarungan*.",
+   "camera": {
+    "shot": "low",
+    "move": "push",
+    "focus": "raka",
+    "angle": 14
+   },
+   "setting": "street",
+   "time": "day",
+   "actors": [
+    {
+     "id": "raka",
+     "action": "power",
+     "at": [
+      0,
+      0
+     ],
+     "face": "angry"
+    }
+   ],
+   "fx": [
+    {
+     "kind": "aura",
+     "on": "raka",
+     "t": "@anime",
+     "color": "#3fa9ff"
+    },
+    {
+     "kind": "shake",
+     "t": "@anime"
+    }
+   ]
+  },
+  {
+   "role": "example",
+   "line": "\"Nak, tolong beli *garam*.\"",
+   "camera": {
+    "shot": "medium",
+    "move": "push",
+    "focus": "ibu",
+    "angle": -12
+   },
+   "setting": "kitchen",
+   "speaker": "ibu",
+   "actors": [
+    {
+     "id": "ibu",
+     "action": "point",
+     "at": [
+      0,
+      0
+     ],
+     "face": "neutral"
+    }
+   ]
+  },
+  {
+   "role": "example",
+   "line": "Seketika, *angin* berhembus.",
+   "camera": {
+    "shot": "close",
+    "move": "orbit",
+    "focus": "raka"
+   },
+   "setting": "park",
+   "actors": [
+    {
+     "id": "raka",
+     "action": "idle",
+     "at": [
+      0,
+      0
+     ],
+     "face": "angry"
+    }
+   ],
+   "fx": [
+    {
+     "kind": "petals"
+    }
+   ]
+  },
+  {
+   "role": "escalation",
+   "line": "Dia lari *secepat cahaya*.",
+   "camera": {
+    "shot": "medium",
+    "move": "follow",
+    "focus": "raka",
+    "angle": 28
+   },
+   "setting": "kampung",
+   "actors": [
+    {
+     "id": "raka",
+     "action": "run",
+     "at": [
+      0,
+      -3
+     ],
+     "to": [
+      0,
+      1.2
+     ],
+     "face": "angry"
+    }
+   ],
+   "fx": [
+    {
+     "kind": "lines"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "role": "character",
+   "line": "Tapi di warung, *rival abadinya* sudah menunggu.",
+   "camera": {
+    "shot": "low",
+    "move": "push",
+    "focus": "bayu",
+    "angle": -18
+   },
+   "time": "sunset",
+   "actors": [
+    {
+     "id": "bayu",
+     "action": "idle",
+     "at": [
+      0,
+      0.6
+     ],
+     "face": "smug"
+    }
+   ],
+   "props": [
+    {
+     "kind": "warung",
+     "at": [
+      1.9,
+      -2.2
+     ],
+     "facing": -15
+    }
+   ],
+   "fx": [
+    {
+     "kind": "petals"
+    }
+   ]
+  },
+  {
+   "role": "escalation",
+   "line": "Garamnya tinggal *satu*.",
+   "camera": {
+    "shot": "medium",
+    "move": "push",
+    "focus": "garam",
+    "zoom": 0.62
+   },
+   "props": [
+    {
+     "kind": "garam",
+     "at": [
+      0,
+      1.0,
+      0
+     ],
+     "anim": "float"
+    },
+    {
+     "kind": "crate",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "kind": "sparkle",
+     "at": [
+      0,
+      1.5,
+      0.4
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "t": "@satu"
+    }
+   ]
+  },
+  {
+   "role": "escalation",
+   "line": "\"Garam itu... *milikku!*\"",
+   "camera": {
+    "shot": "low",
+    "move": "push",
+    "focus": "raka",
+    "angle": 20
+   },
+   "speaker": "raka",
+   "actors": [
+    {
+     "id": "raka",
+     "action": "power",
+     "at": [
+      0,
+      0
+     ],
+     "face": "angry"
+    }
+   ],
+   "fx": [
+    {
+     "kind": "aura",
+     "on": "raka",
+     "t": 0.1,
+     "color": "#3fa9ff"
+    },
+    {
+     "kind": "lines",
+     "t": "@milikku"
+    }
+   ]
+  },
+  {
+   "role": "escalation",
+   "line": "\"Langkahi dulu *diskonku!*\"",
+   "camera": {
+    "shot": "low",
+    "move": "push",
+    "focus": "bayu",
+    "angle": -20
+   },
+   "speaker": "bayu",
+   "actors": [
+    {
+     "id": "bayu",
+     "action": "power",
+     "at": [
+      0,
+      0
+     ],
+     "face": "angry"
+    }
+   ],
+   "fx": [
+    {
+     "kind": "aura",
+     "on": "bayu",
+     "t": 0.1,
+     "color": "#ff4d3d"
+    },
+    {
+     "kind": "lines",
+     "t": "@diskonku"
+    }
+   ]
+  },
+  {
+   "role": "escalation",
+   "line": "Hening. *Kucing* pun minggir.",
+   "camera": {
+    "shot": "wide",
+    "move": "static",
+    "zoom": 1.15
+   },
+   "actors": [
+    {
+     "id": "raka",
+     "action": "idle",
+     "face": "angry",
+     "at": [
+      -1.3,
+      0
+     ],
+     "facing": 70
+    },
+    {
+     "id": "bayu",
+     "action": "idle",
+     "face": "angry",
+     "at": [
+      1.3,
+      0
+     ],
+     "facing": -70
+    },
+    {
+     "id": "oyen",
+     "action": "walk",
+     "at": [
+      -0.5,
+      0.9
+     ],
+     "to": [
+      1.6,
+      0.9
+     ],
+     "face": "neutral"
+    }
+   ],
+   "fx": [
+    {
+     "kind": "petals"
+    }
+   ]
+  },
+  {
+   "role": "escalation",
+   "line": "",
+   "camera": {
+    "shot": "wide",
+    "move": "crash",
+    "zoom": 1.25
+   },
+   "dur": 1.5,
+   "actors": [
+    {
+     "id": "raka",
+     "action": "run",
+     "at": [
+      -2.2,
+      0
+     ],
+     "to": [
+      -0.45,
+      0
+     ],
+     "face": "angry"
+    },
+    {
+     "id": "bayu",
+     "action": "run",
+     "at": [
+      2.2,
+      0
+     ],
+     "to": [
+      0.45,
+      0
+     ],
+     "face": "angry"
+    }
+   ],
+   "fx": [
+    {
+     "kind": "aura",
+     "on": "raka",
+     "color": "#3fa9ff"
+    },
+    {
+     "kind": "aura",
+     "on": "bayu",
+     "color": "#ff4d3d"
+    },
+    {
+     "kind": "impact",
+     "t": 1.15
+    },
+    {
+     "kind": "explode",
+     "at": [
+      0,
+      1.1,
+      0.3
+     ],
+     "t": 1.25
+    }
+   ]
+  },
+  {
+   "role": "twist",
+   "line": "\"Dek, di belakang masih *sekarung*.\"",
+   "camera": {
+    "shot": "wide",
+    "move": "static",
+    "zoom": 1.35
+   },
+   "speaker": "penjaga",
+   "actors": [
+    {
+     "id": "raka",
+     "action": "idle",
+     "at": [
+      -1.25,
+      0.5
+     ],
+     "face": "shock",
+     "facing": 30
+    },
+    {
+     "id": "bayu",
+     "action": "idle",
+     "at": [
+      1.25,
+      0.5
+     ],
+     "face": "shock",
+     "facing": -30
+    },
+    {
+     "id": "penjaga",
+     "action": "point",
+     "at": [
+      0,
+      -0.6
+     ],
+     "face": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "kind": "garam",
+     "at": [
+      -0.55,
+      -1.1
+     ],
+     "scale": 1.1
+    },
+    {
+     "kind": "garam",
+     "at": [
+      0.6,
+      -1.1
+     ],
+     "scale": 1.1
+    },
+    {
+     "kind": "warung",
+     "at": [
+      0,
+      -3.2
+     ]
+    }
+   ]
+  },
+  {
+   "role": "twist",
+   "line": "",
+   "camera": {
+    "shot": "close",
+    "move": "static",
+    "focus": "raka"
+   },
+   "dur": 0.9,
+   "actors": [
+    {
+     "id": "raka",
+     "action": "idle",
+     "at": [
+      0,
+      0
+     ],
+     "face": "scared"
+    }
+   ]
+  },
+  {
+   "role": "payoff",
+   "line": "Akhirnya dia pulang *sebagai pemenang*.",
+   "camera": {
+    "shot": "behind",
+    "move": "push",
+    "focus": "raka"
+   },
+   "actors": [
+    {
+     "id": "raka",
+     "action": "walk",
+     "at": [
+      0,
+      1
+     ],
+     "to": [
+      0,
+      -1.6
+     ],
+     "hold": "garam"
+    }
+   ],
+   "fx": [
+    {
+     "kind": "petals"
+    }
+   ]
+  },
+  {
+   "role": "twist",
+   "line": "\"Kok garam? Ibu bilang *gula*.\"",
+   "camera": {
+    "shot": "close",
+    "move": "push",
+    "focus": "ibu"
+   },
+   "setting": "kitchen",
+   "time": "day",
+   "speaker": "ibu",
+   "actors": [
+    {
+     "id": "ibu",
+     "action": "idle",
+     "at": [
+      0,
+      0
+     ],
+     "face": "angry"
+    }
+   ]
+  },
+  {
+   "role": "payoff",
+   "line": "",
+   "camera": {
+    "shot": "extreme",
+    "move": "static",
+    "focus": "raka"
+   },
+   "dur": 1.1,
+   "actors": [
+    {
+     "id": "raka",
+     "action": "shock",
+     "at": [
+      0,
+      0
+     ],
+     "face": "shock"
+    }
+   ],
+   "fx": [
+    {
+     "kind": "impact",
+     "t": 0.15
+    },
+    {
+     "kind": "dark",
+     "t": 0.4
+    }
+   ]
+  },
+  {
+   "role": "cta",
+   "line": "Dan *pertarungan* pun dimulai lagi.",
+   "camera": {
+    "shot": "low",
+    "move": "push",
+    "focus": "raka",
+    "angle": 14
+   },
+   "setting": "street",
+   "label": "BERSAMBUNG",
+   "label_t": "@dimulai",
+   "actors": [
+    {
+     "id": "raka",
+     "action": "power",
+     "at": [
+      0,
+      0
+     ],
+     "face": "angry"
+    }
+   ],
+   "fx": [
+    {
+     "kind": "aura",
+     "on": "raka",
+     "t": "@pertarungan",
+     "color": "#3fa9ff"
+    },
+    {
+     "kind": "shake",
+     "t": "@pertarungan"
+    }
+   ]
+  }
+ ]
+}

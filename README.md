@@ -9,6 +9,7 @@ Agen merekomendasikan konsep, kamu memilih, lalu agen menulis naskah, memeriksa 
 - **Dikendalikan lewat MCP**, jadi bisa disambungkan ke agen AI yang mendukung MCP. Bisa juga dipakai langsung dari terminal.
 - **Konsep bisa dipilih atau direkomendasikan**: 9 format (misalnya "Di Kota Ini", "Kalau Aku Jadi...", "Bagaimana Kalau") dan 15 niche.
 - **Gambar dari kode three.js**, bukan generator video AI.
+- **Tiga gaya gambar**: 3D mainan, 3D anime, dan anime 2D yang dilukis lewat kode.
 - **Faceless dan tanpa musik** secara bawaan. Suaranya hanya narasi dan efek suara.
 
 ## Mulai cepat
@@ -90,6 +91,28 @@ Setelah tersambung, cukup bilang:
 ```
 
 Lihat folder [`examples/`](examples) untuk contoh naskah lengkap.
+
+## Anime 2D
+
+![Contoh anime 2D](docs/anime-2d.jpg)
+
+Adegan 2D dilukis dengan Canvas, tanpa generator gambar AI. Isi `"art"` pada tiap beat dan pakai `"caption_style": "sinema"`. Hasilnya 60 fps. Saat ini tersedia 13 adegan (lihat `viral3d options visual`); adegan baru ditambahkan di `web/gambar.js` dan `web/catalog.json`. Contoh lengkap: [`examples/burung-kertas.json`](examples/burung-kertas.json).
+
+## Potongan tubuh retro
+
+Adegan bergaya gim retro yang memperlihatkan luka dari dalam: paku menembus kulit, darah membeku, sel imun bekerja, sampai kulit menutup. Semuanya digambar lewat kode dan akhirnya menyambung lagi ke awal. Contoh utuh: [`examples/paku-berkarat.json`](examples/paku-berkarat.json) (dengan narasi) dan [`examples/panah-paha.json`](examples/panah-paha.json) (tanpa narasi, hanya label dan efek suara).
+
+```bash
+./bin/viral3d render examples/paku-berkarat.json
+```
+
+![Contoh potongan tubuh retro](docs/retro.jpg)
+
+## Gaya 3D anime
+
+![Contoh gaya anime](docs/anime.jpg)
+
+Bilang ke agen *"pakai gaya anime"*, isi `"look": "anime"` di naskah, atau tambahkan `--anime` di terminal. Gaya ini memakai cel-shading, garis tinta, tokoh berproporsi anime, dan simbol emosi komik. Tersedia juga efek `aura`, `petals`, dan `impact`, aksi `power`, serta lokasi `rooftop`. Contoh lengkap: [`examples/garam-anime.json`](examples/garam-anime.json).
 
 ## Tokoh faceless
 

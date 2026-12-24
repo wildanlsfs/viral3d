@@ -65,11 +65,12 @@ export function put(parent, g, m, p = [0, 0, 0], s = [1, 1, 1], r = [0, 0, 0]) {
 export const pivot = (parent, x, y, z) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
 
 const mouths = new Map();
-function mouthMat(expr, open, blush, ink = '#4a1720') {
-  const key = `${expr}|${open}|${blush}|${ink}`; if (mouths.has(key)) return mouths.get(key);
+function mouthMat(expr, open, blush, ink = '#4a1720', anime = false) {
+  const key = `${expr}|${open}|${blush}|${ink}|${anime}`; if (mouths.has(key)) return mouths.get(key);
   const c = document.createElement('canvas'); c.width = c.height = 384; const x = c.getContext('2d'); x.scale(1.5, 1.5);
   if (blush) for (const bx of [44, 212]) { const g = x.createRadialGradient(bx, 158, 2, bx, 158, 32); g.addColorStop(0, 'rgba(255,84,84,.42)'); g.addColorStop(1, 'rgba(255,84,84,0)'); x.fillStyle = g; x.fillRect(bx - 34, 124, 68, 68); }
-  x.strokeStyle = ink; x.lineCap = 'round'; x.lineWidth = 8; const my = 188;
+  if (anime && blush) { x.strokeStyle = 'rgba(226,70,80,.7)'; x.lineCap = 'round'; x.lineWidth = 3; for (const bx of [44, 212]) for (let i = -1; i < 2; i++) { x.beginPath(); x.moveTo(bx + i * 11 + 4, 150); x.lineTo(bx + i * 11 - 4, 166); x.stroke(); } }
+  x.strokeStyle = ink; x.lineCap = 'round'; x.lineWidth = anime ? 6 : 8; const my = 188; if (anime) { x.translate(128, my); x.scale(0.8, 0.8); x.translate(-128, -my); }
   const mouth = (w, h) => { x.save(); x.beginPath(); x.ellipse(128, my, w, h, 0, 0, 7); x.fillStyle = '#5a1220'; x.fill(); x.clip(); x.fillStyle = '#ff6f7d'; x.beginPath(); x.ellipse(128, my + h * 0.85, w * 0.75, h * 0.62, 0, 0, 7); x.fill(); x.fillStyle = '#fff'; x.fillRect(128 - w * 0.7, my - h - 2, w * 1.4, h * 0.42); x.restore(); };
   const arc = (y, r, a, b) => { x.beginPath(); x.arc(128, y, r, a * Math.PI, b * Math.PI); x.stroke(); };
   if (open > 0) mouth(19 + open * 7, 8 + open * 10);
@@ -81,16 +82,16 @@ function mouthMat(expr, open, blush, ink = '#4a1720') {
   else if (expr === 'dead') { x.beginPath(); x.moveTo(106, my); x.lineTo(150, my); x.stroke(); }
   else arc(my - 20, 28, 0.24, 0.76);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  const m = new THREE.MeshStandardMaterial({ map: t, transparent: true, depthWrite: false, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -3 }); mouths.set(key, m); return m;
+  const m = new THREE[anime ? 'MeshBasicMaterial' : 'MeshStandardMaterial']({ map: t, transparent: true, depthWrite: false, ...(anime ? {} : { roughness: 0.6 }), polygonOffset: true, polygonOffsetFactor: -3 }); mouths.set(key, m); return m;
 }
 const heartGeo = () => geo('heart', () => { const s = new THREE.Shape(); s.moveTo(0, -1); s.bezierCurveTo(-1.9, 0.2, -1, 1.5, 0, 0.55); s.bezierCurveTo(1, 1.5, 1.9, 0.2, 0, -1); const g = new THREE.ExtrudeGeometry(s, { depth: 0.25, bevelEnabled: true, bevelSize: 0.16, bevelThickness: 0.16, bevelSegments: 4, curveSegments: 16 }); return g; });
 
 // Wajah 3D: bola mata mengilap, kelopak, alis, mulut yang mengikuti lengkung kepala.
-export function faceRig(parent, { y, size, surf, lid, brow = '#2a1c18', blush = true, white = true, ink }) {
+export function faceRig(parent, { y, size, surf, lid, brow = '#2a1c18', blush = true, white = true, ink, anime }) {
   const g = pivot(parent, 0, y, 0), k = size, eyes = [];
   const pg = new THREE.PlaneGeometry(k, k, 20, 20), p = pg.attributes.position;
   for (let i = 0; i < p.count; i++) p.setZ(i, surf(p.getX(i), p.getY(i)) + 0.004 * k);
-  pg.computeVertexNormals(); const mouth = new THREE.Mesh(pg, mouthMat('neutral', 0, blush, ink)); mouth.renderOrder = 2; g.add(mouth);
+  pg.computeVertexNormals(); const mouth = new THREE.Mesh(pg, mouthMat('neutral', 0, blush, ink, anime)); mouth.renderOrder = 2; g.add(mouth);
   for (const s of [-1, 1]) {
     const ex = s * 0.205 * k, ey = 0.075 * k, e = pivot(g, ex, ey, surf(ex, ey)); e.rotation.y = s * 0.16;
     const ballG = pivot(e, 0, 0, 0), look = pivot(ballG, 0, 0, 0);
@@ -102,11 +103,11 @@ export function faceRig(parent, { y, size, surf, lid, brow = '#2a1c18', blush = 
     const heart = put(e, heartGeo(), glossMat('#ff2f63'), [0, 0, 0.01 * k], 0.095 * k);
     const cross = pivot(e, 0, 0, 0.02 * k); for (const r of [45, -45]) put(cross, cap(0.1, 1.5), basic('#231820'), [0, 0, 0], 0.115 * k, [0, 0, r * D]);
     const tear = put(e, cap(0.5, 1.6), glossMat('#4fb8ff'), [0, -0.24 * k, 0.0], [0.05 * k, 0.09 * k, 0.03 * k]);
-    const br = put(g, cap(0.5, 3), hairMat(brow), [ex, 0, surf(ex, 0.27 * k) + 0.03 * k], [0.042 * k, 0.05 * k, 0.04 * k]);
+    const br = put(g, cap(0.5, 3), hairMat(brow), [ex, 0, surf(ex, 0.27 * k) + 0.03 * k], [(anime ? 0.026 : 0.042) * k, 0.05 * k, 0.04 * k]);
     eyes.push({ s, ballG, look, iris, hl, lidM, line, heart, cross, tear, br });
   }
   const set = (expr, open, blink, t, ph) => {
-    mouth.material = mouthMat(expr, open, blush, ink);
+    mouth.material = mouthMat(expr, open, blush, ink, anime);
     const big = expr === 'shock' || expr === 'scared', q = Math.floor((t + ph) / 0.9), gx = Math.sin(q * 12.9 + ph) * 0.022 * k, gy = Math.sin(q * 7.7 + ph) * 0.012 * k;
     for (const e of eyes) {
       const special = expr === 'love' || expr === 'dead', shut = !special && (blink || expr === 'sleepy');
@@ -115,7 +116,7 @@ export function faceRig(parent, { y, size, surf, lid, brow = '#2a1c18', blush = 
       e.ballG.scale.setScalar(big ? 1.22 : 1); e.look.position.set(big ? 0 : gx, big ? 0 : gy, 0); e.iris.scale.set((big ? 0.05 : 0.082) * k, (big ? 0.066 : 0.112) * k, 0.034 * k);
       const L = { smug: 0.2, angry: 0.12, sad: 0.25, cry: 0.3 }[expr] || 0; e.lidM.visible = e.ballG.visible && L > 0; e.lidM.rotation.set(0.9 - L * 1.5, 0, expr === 'angry' ? -e.s * -0.3 : ['sad', 'cry'].includes(expr) ? -e.s * 0.25 : 0);
       e.lidM.position.y = 0.035 * k;
-      const w = { angry: [-0.03, 0.5], sad: [0.0, -0.4], cry: [0.0, -0.42], scared: [0.05, -0.35], shock: [0.075, 0], smug: [e.s > 0 ? 0.06 : 0.0, e.s > 0 ? 0.12 : 0.1] }[expr] || [0.01, -0.06];
+      const w = { angry: [-0.03, 0.5], sad: [0.0, -0.4], cry: [0.0, -0.42], scared: [0.05, -0.35], shock: [0.075, 0], smug: [e.s > 0 ? 0.06 : 0.0, e.s > 0 ? 0.12 : 0.1] }[expr] || [0.01, -0.06]; if (anime) w[0] -= 0.1; // tanpa mata: alis turun supaya tidak tertutup poni
       e.br.position.y = (0.27 + w[0]) * k; e.br.position.z = surf(0.2 * k, (0.27 + w[0]) * k) + (['angry', 'sad', 'cry'].includes(expr) ? 0.065 : 0.03) * k; e.br.rotation.z = Math.PI / 2 + e.s * w[1]; e.br.visible = expr !== 'love';
     }
   };
@@ -124,6 +125,19 @@ export function faceRig(parent, { y, size, surf, lid, brow = '#2a1c18', blush = 
 
 const HEAD = [0.385, 0.37, 0.35];
 export const headSurf = (s = HEAD) => (x, y) => s[2] * Math.pow(Math.max(0.05, 1 - Math.abs(x / s[0]) ** N - Math.abs(y / s[1]) ** N), 1 / N);
+
+// topi
+export function hats(T, c, propHat) {
+  const hc = c.hat_color; const cyl = (a, b, l) => geo(`cy${a}|${b}|${l}`, () => new THREE.CylinderGeometry(a, b, l, 40));
+  const dome = (m, y, s) => put(T, geo('dome', () => new THREE.SphereGeometry(1, 36, 16, 0, 7, 0, Math.PI / 2)), m, [0, y, 0], s);
+  if (c.hat === 'cap') { const m = clothMat(hc || '#2457c5'); dome(m, -0.13, [0.45, 0.36, 0.43]); put(T, ball(), clothMat(shade(hc || '#2457c5', 0.8)), [0, -0.1, 0.45], [0.31, 0.028, 0.27], [0.14, 0, 0]); put(T, ball(), m, [0, 0.23, 0], [0.045, 0.025, 0.045]); }
+  if (c.hat === 'peci') { const m = clothMat(hc || '#1d1d26'); put(T, cyl(0.33, 0.39, 0.27), m, [0, 0.03, -0.01], [1, 1, 0.94]); put(T, ball(), m, [0, 0.16, -0.01], [0.33, 0.035, 0.31]); }
+  if (c.hat === 'helmet') { const m = glossMat(hc || '#f3b51f'); dome(m, -0.12, [0.47, 0.4, 0.46]); put(T, cyl(0.52, 0.53, 0.035), m, [0, -0.11, 0.03]); put(T, cap(0.05, 0.5), m, [0, 0.2, 0], [1, 1, 0.8], [90 * D, 0, 0]); }
+  if (c.hat === 'chef') { const m = clothMat('#ffffff'); put(T, cyl(0.33, 0.34, 0.26), m, [0, 0.02, 0]); for (let i = 0; i < 7; i++) put(T, ball(), m, [Math.cos(i * 0.9) * 0.2, 0.27, Math.sin(i * 0.9) * 0.2], 0.21); put(T, ball(), m, [0, 0.34, 0], 0.24); }
+  if (c.hat === 'tophat') { const m = clothMat('#24212b'); put(T, cyl(0.56, 0.56, 0.035), m, [0, -0.08, 0]); put(T, cyl(0.36, 0.33, 0.5), m, [0, 0.17, 0]); put(T, cyl(0.345, 0.34, 0.09), clothMat('#b3262e'), [0, -0.01, 0]); }
+  if (c.hat === 'halo') put(T, geo('halo', () => new THREE.TorusGeometry(0.28, 0.035, 10, 40)), basic('#ffe884'), [0, 0.28, 0], 1, [90 * D, 0, 0]).castShadow = false;
+  if (c.hat === 'crown') { const p = propHat('crown'); p.position.y = -0.1; T.add(p); }
+}
 
 export function human(R, body, c, pick, propHat) {
   const skinC = c.skin || pick(['#f6c9a8', '#e9b088', '#cf9064', '#96603f', '#ffd9bd']), skin = skinMat(skinC);
@@ -151,16 +165,7 @@ export function human(R, body, c, pick, propHat) {
   if (hs === 'spiky') { top(0.12); if (!hat) for (let i = 0; i < 11; i++) { const a = -1.15 + (i % 6) * 0.46 + (i > 5 ? 0.23 : 0), z = i > 5 ? -0.14 : 0.1, L = 0.3 + (i % 3) * 0.05; put(h, geo('spike', () => { const g = new THREE.ConeGeometry(0.5, 1, 14); g.translate(0, 0.35, 0); return g; }), hm, [Math.sin(a) * 0.3, 0.2 + Math.cos(a) * 0.17, z], [0.23, L, 0.23], [i > 5 ? -0.45 : 0.3, 0, -a * 0.75]); } }
   if (hs === 'afro') { top(0.12); put(h, geo('afro', () => shell([0.52, 0.5, 0.47], [0, -0.5, 1], 1.02, 0.05)), hm, [0, 0.1, -0.07]); for (let i = 0; i < 90; i++) { const y = 1 - 1.55 * (i + 0.5) / 90, r = Math.sqrt(1 - y * y), a = i * 2.39996, x = Math.cos(a) * r, z = Math.sin(a) * r; if (z > 0.35 && y < 0.55) continue; put(h, ball(), hm, [x * 0.5, 0.1 + y * 0.48, z * 0.46 - 0.07], 0.095); } }
   if (hs === 'hijab') { put(h, geo('hijab', () => shell(HEAD, [0, -0.06, 1], 0.93, 0.15)), hm); put(h, geo('drape', () => new THREE.LatheGeometry([[0.2, 0.3], [0.33, 0.17], [0.4, 0.04], [0.42, -0.04], [0.39, -0.05]].map(p => new THREE.Vector2(...p)), 36)), hm, [0, -0.5, 0.0], [1, 1, 0.86]).material.side = THREE.DoubleSide; put(h, geo('fold', () => new THREE.TorusGeometry(0.3, 0.06, 10, 30)), hm, [0, -0.32, 0.02], [1, 0.86, 0.9], [80 * D, 0, 0]); }
-  // topi
-  const T = R.parts.hat = pivot(H, 0, cy + 0.33, -0.01), hc = c.hat_color; const cyl = (a, b, l) => geo(`cy${a}|${b}|${l}`, () => new THREE.CylinderGeometry(a, b, l, 40));
-  const dome = (m, y, s) => put(T, geo('dome', () => new THREE.SphereGeometry(1, 36, 16, 0, 7, 0, Math.PI / 2)), m, [0, y, 0], s);
-  if (c.hat === 'cap') { const m = clothMat(hc || '#2457c5'); dome(m, -0.13, [0.45, 0.36, 0.43]); put(T, ball(), clothMat(shade(hc || '#2457c5', 0.8)), [0, -0.1, 0.45], [0.31, 0.028, 0.27], [0.14, 0, 0]); put(T, ball(), m, [0, 0.23, 0], [0.045, 0.025, 0.045]); }
-  if (c.hat === 'peci') { const m = clothMat(hc || '#1d1d26'); put(T, cyl(0.33, 0.39, 0.27), m, [0, 0.03, -0.01], [1, 1, 0.94]); put(T, ball(), m, [0, 0.16, -0.01], [0.33, 0.035, 0.31]); }
-  if (c.hat === 'helmet') { const m = glossMat(hc || '#f3b51f'); dome(m, -0.12, [0.47, 0.4, 0.46]); put(T, cyl(0.52, 0.53, 0.035), m, [0, -0.11, 0.03]); put(T, cap(0.05, 0.5), m, [0, 0.2, 0], [1, 1, 0.8], [90 * D, 0, 0]); }
-  if (c.hat === 'chef') { const m = clothMat('#ffffff'); put(T, cyl(0.33, 0.34, 0.26), m, [0, 0.02, 0]); for (let i = 0; i < 7; i++) put(T, ball(), m, [Math.cos(i * 0.9) * 0.2, 0.27, Math.sin(i * 0.9) * 0.2], 0.21); put(T, ball(), m, [0, 0.34, 0], 0.24); }
-  if (c.hat === 'tophat') { const m = clothMat('#24212b'); put(T, cyl(0.56, 0.56, 0.035), m, [0, -0.08, 0]); put(T, cyl(0.36, 0.33, 0.5), m, [0, 0.17, 0]); put(T, cyl(0.345, 0.34, 0.09), clothMat('#b3262e'), [0, -0.01, 0]); }
-  if (c.hat === 'halo') put(T, geo('halo', () => new THREE.TorusGeometry(0.28, 0.035, 10, 40)), basic('#ffe884'), [0, 0.28, 0], 1, [90 * D, 0, 0]).castShadow = false;
-  if (c.hat === 'crown') { const p = propHat('crown'); p.position.y = -0.1; T.add(p); }
+  hats(R.parts.hat = pivot(H, 0, cy + 0.33, -0.01), c, propHat);
   // lengan & kaki bersendi
   R.joint = {};
   for (const s of [-1, 1]) {
@@ -239,9 +244,12 @@ export class Post {
         vec3 q = p + n * .008 * -p.z * .3 + (t * cos(a) * s + b * sin(a) * s + n * z) * R * (.12 + .88 * fract(k * 7.3 + .1));
         vec4 c = proj * vec4(q, 1.); vec2 uv = c.xy / c.w * .5 + .5; float sz = P(uv).z; o += step(q.z + .006 * R, sz) * smoothstep(0., 1., R / max(abs(p.z - sz), 1e-3)); }
       gl_FragColor = vec4(vec3(pow(1. - o / 16., 1.5)), 1.); }`, { tD: this.main.depthTexture, pInv: new THREE.Matrix4(), proj: new THREE.Matrix4(), px: new THREE.Vector2(1 / W, 1 / H) });
-    this.mLit = mk(`${POS} uniform sampler2D tC, tA; uniform vec2 px; void main(){ float z = P(vUv).z, a = 0., w = 0.;
+    this.mLit = mk(`${POS} uniform sampler2D tC, tA; uniform vec2 px; uniform float ink; float dz(vec2 u){ return texture2D(tD, u).x; } void main(){ float z = P(vUv).z, a = 0., w = 0.;
       for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) { vec2 u = vUv + (vec2(float(i), float(j)) - 1.5) * px * 2.; float k = 1. / (.02 + abs(P(u).z - z)); a += texture2D(tA, u).x * k; w += k; }
-      a /= w; a = mix(a, 1., smoothstep(25., 60., -z)); vec3 c = texture2D(tC, vUv).rgb; gl_FragColor = vec4(min(c, vec3(8.)) * mix(vec3(.20, .15, .26), vec3(1.), a), min(-z, 500.)); }`, { tD: this.main.depthTexture, tC: this.main.texture, tA: this.ao.texture, pInv: new THREE.Matrix4(), px: this.mAO.uniforms.px.value });
+      a /= w; a = mix(a, 1., smoothstep(25., 60., -z)); vec3 c = texture2D(tC, vUv).rgb;
+      if (ink > 0.) { a = 1.; float d0 = dz(vUv), e = 0.; for (int i = 0; i < 4; i++) { float q = float(i) * .7854; vec2 o = vec2(cos(q), sin(q)) * px * ink; float d1 = dz(vUv + o), d2 = dz(vUv - o); e = max(e, abs(d1 + d2 - 2. * d0) / (1.0005 - min(d0, min(d1, d2)))); } // bidang datar selalu nol, jadi hanya tepi bentuk yang bergaris
+        c = mix(c, c * vec3(.16, .11, .2), smoothstep(.012, .035, e) * mix(1., .25, smoothstep(8., 45., -z)) * step(-z, 100.)); }
+      gl_FragColor = vec4(min(c, vec3(8.)) * mix(vec3(.20, .15, .26), vec3(1.), a), min(-z, 500.)); }`, { tD: this.main.depthTexture, tC: this.main.texture, tA: this.ao.texture, pInv: new THREE.Matrix4(), px: this.mAO.uniforms.px.value, ink: 0 });
     this.mBlur = mk(`uniform sampler2D t; uniform vec2 d; uniform float th; varying vec2 vUv; void main(){ vec3 c = vec3(0.); float w = 0.; for (int i = -8; i <= 8; i++) { float k = exp(-float(i * i) / 26.); vec3 s = texture2D(t, vUv + d * float(i)).rgb; if (th > 0.) s *= smoothstep(th, th + .5, max(s.r, max(s.g, s.b))); c += s * k; w += k; } gl_FragColor = vec4(c / w, 1.); }`, { t: null, d: new THREE.Vector2(), th: 0 });
     this.mOut = mk(`uniform sampler2D t, tB; uniform vec2 px; uniform float focus, dof; varying vec2 vUv;
       float coc(float z){ return clamp((z - focus * 1.18) / focus, 0., 1.) * dof; }

@@ -18,6 +18,7 @@ ALUR WAJIB
 1. Tanyakan singkat atau simpulkan: niche, tujuan (views/followers/monetisasi/jualan), bahasa. Tampilkan pilihan dari list_options bila pengguna bingung.
 2. recommend_concepts -> sajikan 3 premis konkret bernomor + rekomendasimu. Pengguna yang memilih; bila ia bilang 'terserah', pilih sendiri dan sebutkan alasannya. Pengguna bebas mengganti format, niche, gaya caption, suara, durasi.
    Bawaan: tokoh faceless dan TANPA musik. Jangan menawarkan atau mengisi musik maupun characters = face, kecuali pengguna sendiri yang memintanya.
+   Gaya gambar (look): toy atau anime. Tawarkan anime untuk cerita dramatis, sekolah, pertarungan, atau parodi.
 3. get_format_guide -> tulis naskah. Baca list_options(section='visual') dan 'props' sebelum menulis.
 4. create_story -> perbaiki lewat edit_story sampai check.score >= 80.
 5. preview_story -> LIHAT gambarnya. Perbaiki tokoh terpotong, prop menutupi wajah, shot membosankan. Ulangi sampai rapi.
@@ -137,6 +138,9 @@ pub fn guide(id: &str) -> anyhow::Result<Value> {
             "Waktu efek pakai \"@kata\" agar jatuh tepat di kata narator.", "Caption ada di sepertiga bawah, label/hook di atas; aksi utama di tengah.",
             "Bagian tubuh yang copot (lose) harus diteruskan dengan missing di beat berikutnya.", "Shot close/extreme untuk reaksi, wide/aerial untuk skala, low untuk kesan megah.",
             "characters faceless: tanpa mata & hidung; face tetap terlihat lewat mulut dan alis, perkuat dengan action dan pose. characters none: actors kosong, bidik props.",
+            "look anime: tokoh lebih jenjang; emosi muncul sebagai simbol komik dari face (angry, shock, scared, happy, love). Pakai fx aura (on = id tokoh), petals, lines, impact, dan setting rooftop. Lebih-lebihkan hal sepele seperti pertarungan terakhir.",
+            "Adegan 2D bergaya anime: isi beat.art dan caption_style sinema. Contoh utuh: examples/burung-kertas.json.",
+            "Potongan tubuh gaya retro (arts berawalan 'retro:'): cedera terlihat di detik pertama, kamera masuk ke jaringan, label waktu MENIT sampai BULAN, sembuh, lalu kembali ke awal. Fakta medis wajib dicek. Contoh utuh: examples/paku-berkarat.json.",
             "Ruangan indoor sempit: hindari shot aerial dan prop ber-scale > 1.5."],
         "example_story": example, "next": "Tulis naskah orisinal lalu create_story. Contoh hanya untuk struktur, jangan disalin."}))
 }

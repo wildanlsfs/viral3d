@@ -1,0 +1,237 @@
+{
+ "title": "Apa yang Terjadi Saat Paku Berkarat Menembus Kakimu",
+ "format": "custom",
+ "niche": "sains",
+ "language": "id",
+ "hook_text": "Bukan karatnya yang bahaya",
+ "description": "Kapan terakhir kali kamu vaksin tetanus? Video ini edukasi umum, bukan pengganti saran dokter.",
+ "hashtags": [
+  "sains",
+  "tubuhmanusia",
+  "tetanus",
+  "edukasi"
+ ],
+ "characters": "none",
+ "caption_style": "sinema",
+ "voice": "id-ID-ArdiNeural",
+ "speed": 1.1,
+ "seed": 3,
+ "beats": [
+  {
+   "role": "hook",
+   "line": "Paku berkarat ini *menembus* kakimu.",
+   "art": "injak",
+   "pause": 0.35,
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 0.3
+    },
+    {
+     "name": "crunch",
+     "t": 0.42
+    },
+    {
+     "name": "boom",
+     "t": 0.44
+    },
+    {
+     "name": "splash",
+     "t": 0.5
+    }
+   ]
+  },
+  {
+   "role": "rule",
+   "line": "Kulit, jaringan ikat, lemak, lalu *otot*.",
+   "art": "tembus",
+   "pause": 0.15,
+   "sfx": [
+    {
+     "name": "crunch",
+     "t": 0.1
+    },
+    {
+     "name": "splash",
+     "t": 0.8
+    },
+    {
+     "name": "splash",
+     "t": 1.5
+    },
+    {
+     "name": "crunch",
+     "t": 2.1
+    }
+   ]
+  },
+  {
+   "role": "twist",
+   "line": "Yang berbahaya bukan karatnya, tapi *spora tetanus* yang bisa ikut masuk.",
+   "art": "kuman",
+   "pause": 0.15,
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 0.3
+    },
+    {
+     "name": "heartbeat",
+     "t": 1.4
+    }
+   ]
+  },
+  {
+   "role": "example",
+   "line": "Begitu dicabut, darah *mengalir* keluar.",
+   "art": "cabut",
+   "pause": 0.15,
+   "label": "0 MENIT",
+   "sfx": [
+    {
+     "name": "scratch",
+     "t": 0.35
+    },
+    {
+     "name": "splash",
+     "t": 1.1
+    }
+   ]
+  },
+  {
+   "role": "example",
+   "line": "Dalam hitungan menit, trombosit *menyumbat* luka.",
+   "art": "trombosit",
+   "pause": 0.15,
+   "label": "5 MENIT",
+   "sfx": [
+    {
+     "name": "pop",
+     "t": 0.5
+    },
+    {
+     "name": "pop",
+     "t": 0.9
+    },
+    {
+     "name": "pop",
+     "t": 1.3
+    },
+    {
+     "name": "pop",
+     "t": 1.7
+    },
+    {
+     "name": "pop",
+     "t": 2.1
+    }
+   ]
+  },
+  {
+   "role": "escalation",
+   "line": "Benang fibrin *menjaring* sel darah.",
+   "art": "fibrin",
+   "pause": 0.15,
+   "label": "20 MENIT",
+   "sfx": [
+    {
+     "name": "paper",
+     "t": 0.4
+    },
+    {
+     "name": "paper",
+     "t": 1.2
+    }
+   ]
+  },
+  {
+   "role": "escalation",
+   "line": "Hari pertama, neutrofil *memburu* kuman.",
+   "art": "neutrofil",
+   "pause": 0.15,
+   "label": "HARI 1",
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "t": 0.2
+    },
+    {
+     "name": "crunch",
+     "t": 1.5
+    },
+    {
+     "name": "crunch",
+     "t": 2.1
+    }
+   ]
+  },
+  {
+   "role": "escalation",
+   "line": "Lalu makrofag *melahap* sisanya.",
+   "art": "makrofag",
+   "pause": 0.15,
+   "label": "HARI 3",
+   "sfx": [
+    {
+     "name": "crunch",
+     "t": 0.9
+    },
+    {
+     "name": "crunch",
+     "t": 1.5
+    }
+   ]
+  },
+  {
+   "role": "escalation",
+   "line": "Kolagen dan pembuluh baru *mengisi* lubangnya.",
+   "art": "fibroblas",
+   "pause": 0.15,
+   "label": "MINGGU 1",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 0.5
+    }
+   ]
+  },
+  {
+   "role": "payoff",
+   "line": "Kulit baru menutup, keropeng *lepas*.",
+   "art": "tutup",
+   "pause": 0.3,
+   "label": "MINGGU 2",
+   "sfx": [
+    {
+     "name": "pop",
+     "t": 2.0
+    }
+   ]
+  },
+  {
+   "role": "payoff",
+   "line": "Tapi bekasnya paling kuat *80 persen* kulit asli.",
+   "art": "kuat",
+   "pause": 0.15,
+   "label": "BULAN 3",
+   "sfx": [
+    {
+     "name": "pop",
+     "t": 2.2
+    }
+   ]
+  },
+  {
+   "role": "cta",
+   "line": "Kena luka begini? Cuci, ke *dokter*, dan cek *vaksin tetanusmu*.",
+   "art": "siaga",
+   "pause": 0.1,
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 2.4
+    }
+   ]
+  }
+ ]
+}

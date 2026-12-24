@@ -1,0 +1,240 @@
+{
+ "title": "Kata yang Tak Pernah Diucapkan Jadi Burung Kertas",
+ "format": "in_this_town",
+ "niche": "hubungan",
+ "language": "id",
+ "caption_style": "sinema",
+ "speed": 1.05,
+ "hook_text": "",
+ "seed": 5,
+ "voice": "id-ID-ArdiNeural",
+ "description": "Siapa yang ingin kamu kirimi burung kertas malam ini?",
+ "hashtags": [
+  "anime",
+  "dikotaini",
+  "ayah",
+  "ceritapendek"
+ ],
+ "beats": [
+  {
+   "role": "hook",
+   "line": "Di kota ini, kata yang tak pernah kamu ucapkan berubah jadi *burung kertas*.",
+   "art": "kota",
+   "sfx": [
+    {
+     "name": "wind",
+     "t": 0
+    },
+    {
+     "name": "wings",
+     "t": 0.4
+    },
+    {
+     "name": "wings",
+     "t": 2.0
+    }
+   ],
+   "pause": 0.3
+  },
+  {
+   "role": "rule",
+   "line": "Setiap kali bibirmu *batal bicara*,",
+   "art": "mulut",
+   "sfx": [
+    {
+     "name": "paper",
+     "t": 0.42
+    },
+    {
+     "name": "wings",
+     "t": 0.6
+    }
+   ]
+  },
+  {
+   "role": "rule",
+   "line": "setiap pesan yang kamu *hapus* sebelum terkirim.",
+   "art": "hp",
+   "sfx": [
+    {
+     "name": "rain",
+     "t": 0
+    },
+    {
+     "name": "wings",
+     "t": 1.1
+    }
+   ],
+   "pause": 0.25
+  },
+  {
+   "role": "example",
+   "line": "Kamarku sudah *penuh*.",
+   "art": "kamar",
+   "sfx": [
+    {
+     "name": "paper",
+     "t": 0.2
+    },
+    {
+     "name": "paper",
+     "t": 0.9
+    }
+   ],
+   "pause": 0.35
+  },
+  {
+   "role": "character",
+   "line": "Semuanya untuk *satu orang*.",
+   "art": "sayap",
+   "sfx": [
+    {
+     "name": "wind",
+     "t": 0
+    }
+   ],
+   "pause": 0.55
+  },
+  {
+   "role": "escalation",
+   "line": "Sore itu, kubuka *jendela*.",
+   "art": "jendela",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 0.2
+    },
+    {
+     "name": "wings",
+     "t": 0.3
+    },
+    {
+     "name": "wings",
+     "t": 0.8
+    }
+   ],
+   "pause": 0.3
+  },
+  {
+   "role": "escalation",
+   "line": "Mereka tahu harus terbang *ke mana*.",
+   "art": "terbang",
+   "sfx": [
+    {
+     "name": "wind",
+     "t": 0
+    },
+    {
+     "name": "wings",
+     "t": 0
+    },
+    {
+     "name": "wings",
+     "t": 1.2
+    }
+   ],
+   "pause": 0.25
+  },
+  {
+   "role": "escalation",
+   "line": "Aku ikut *berlari*.",
+   "art": "lari",
+   "pause": 0.9,
+   "sfx": [
+    {
+     "name": "wind",
+     "t": 0
+    },
+    {
+     "name": "wings",
+     "t": 0.2
+    },
+    {
+     "name": "wings",
+     "t": 1.1
+    }
+   ]
+  },
+  {
+   "role": "escalation",
+   "line": "",
+   "art": "palang",
+   "sfx": [
+    {
+     "name": "train",
+     "t": 0
+    },
+    {
+     "name": "wings",
+     "t": 1.4
+    }
+   ],
+   "dur": 2.6
+  },
+  {
+   "role": "payoff",
+   "line": "",
+   "art": "tangan",
+   "sfx": [
+    {
+     "name": "wings",
+     "t": 0
+    },
+    {
+     "name": "paper",
+     "t": 0.72
+    }
+   ],
+   "dur": 1.8
+  },
+  {
+   "role": "payoff",
+   "line": "\"Yah, *maaf*.\"",
+   "art": "surat",
+   "sfx": [
+    {
+     "name": "paper",
+     "t": 0.05
+    }
+   ],
+   "dur": 2.6,
+   "pause": 1.1
+  },
+  {
+   "role": "twist",
+   "line": "Lalu Ayah membuka *tasnya*.",
+   "art": "tas",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 0.2
+    },
+    {
+     "name": "wings",
+     "t": 0.4
+    },
+    {
+     "name": "wings",
+     "t": 1.1
+    }
+   ],
+   "pause": 0.9
+  },
+  {
+   "role": "cta",
+   "line": "Burung siapa yang masih *kamu simpan*?",
+   "art": "pulang",
+   "sfx": [
+    {
+     "name": "wind",
+     "t": 0
+    },
+    {
+     "name": "wings",
+     "t": 0.3
+    }
+   ],
+   "pause": 1.1
+  }
+ ]
+}

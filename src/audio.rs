@@ -45,6 +45,31 @@ fn sfx(b: &mut Bus, name: &str, at: f64, vol: f32, seed: u32) {
             lp += (r.n() - lp) * (0.04 + 0.22 * e);
             lp * e
         }),
+        // Suara alam dari derau yang disaring, tanpa nada.
+        "wings" => b.add(at, 1.5, vol * 1.1, 0.0, |t| {
+            let e = (t * 11.0 * std::f32::consts::PI).sin().abs().powi(3) + 0.6 * (t * 14.3 * std::f32::consts::PI + 1.0).sin().abs().powi(4);
+            lp += (r.n() - lp) * (0.05 + 0.16 * e);
+            lp * e * (t * 8.0).min(1.0) * (1.0 - t / 1.5)
+        }),
+        "wind" => b.add(at, 3.4, vol * 0.75, 0.0, |t| {
+            lp += (r.n() - lp) * (0.018 + 0.014 * (t * 1.9).sin());
+            lp * (t / 3.4 * std::f32::consts::PI).sin()
+        }),
+        "train" => b.add(at, 2.6, vol * 1.2, 0.0, |t| {
+            lp += (r.n() - lp) * 0.05;
+            let k = (t * 3.4).fract();
+            let clack = (-k * 26.0).exp() + 0.8 * (-((k - 0.22).abs()) * 40.0).exp() * (k > 0.22) as u8 as f32;
+            lp * (0.7 + 1.5 * clack) * (t * 3.0).min(1.0) * ((2.6 - t) * 2.0).min(1.0)
+        }),
+        "rain" => b.add(at, 3.0, vol * 0.2, 0.0, |t| {
+            lp += (r.n() - lp) * 0.4;
+            lp * (t * 6.0).min(1.0) * ((3.0 - t) * 2.0).min(1.0)
+        }),
+        "paper" => b.add(at, 0.5, vol * 0.4, 0.0, |t| {
+            let g = ((t * 37.0).sin() * (t * 61.0).sin()).max(0.0);
+            lp += (r.n() - lp) * 0.6;
+            lp * g * (t * 20.0).min(1.0) * (1.0 - t / 0.5)
+        }),
         "boom" => b.add(at, 1.0, vol * 0.95, 0.0, |t| {
             lp += (r.n() - lp) * 0.08;
             (sweep(38.0 + 90.0 * (-t * 14.0).exp()) + lp * 1.2 * (-t * 9.0).exp()).tanh() * (-t * 4.2).exp()
@@ -227,6 +252,11 @@ pub fn mix(tl: &Timeline, speech: &[Speech], seed: u32) -> Vec<u8> {
             match e["kind"].as_str().unwrap_or("") {
                 "explode" => hit("boom", t, 1.0),
                 "shake" => hit("boom", t, 0.55),
+                "impact" => {
+                    hit("scratch", t - 0.05, 0.5);
+                    hit("boom", t, 1.0);
+                }
+                "aura" => hit("rise", t, 0.7),
                 "flash" => hit("ding", t, 0.5),
                 "confetti" => hit("tada", t, 0.8),
                 "spam" | "fountain" => {
